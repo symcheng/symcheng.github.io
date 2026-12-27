@@ -1,112 +1,189 @@
-"""Generate the bilingual blog as static HTML; no runtime or build dependency."""
-import html
+"""Render the bilingual film library, standalone players and long reads."""
 import json
 import re
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / "dist"
-home = (PUBLIC / "index.html").read_text()
-e = html.escape
-posts = [json.loads(path.read_text()) for path in sorted((ROOT / "content/posts").glob("*.json"))]
+from layout import CONTENT, PUBLIC, attr, e, icon, load, page, text, toolbar, tr
 
 
-def i18n(en, zh, tag="span", attrs=""):
-    return f'<{tag}{attrs} data-en="{e(en, quote=True)}" data-zh="{e(zh, quote=True)}">{e(en)}</{tag}>'
+def library():
+    # Keep guides in release order on both the homepage and the filtered library.
+    films = sorted(load("films"), key=lambda v: v["edition_date"], reverse=True)
+    for path in sorted((CONTENT / "posts").glob("*.json")):
+        post = json.loads(path.read_text())
+        zh = post["translations"]["zh"]
+        video = post["video"]
+        physics = post["slug"] == "high-temperature-superconductivity"
+        films.append({
+            "slug": post["slug"], "title": post["title"], "title_zh": zh["title"],
+            "category": "Physics" if physics else "Quantum information",
+            "category_zh": "物理" if physics else "量子信息",
+            "summary": post["description"], "summary_zh": zh["description"],
+            "duration": video["minutes"] * 60 + video["seconds"],
+            "file": video["file"],
+            "post": post,
+        })
+    for film in films:
+        film["poster"] = "posters/" + film["slug"] + ".webp"
+        film["kind"] = "article" if "post" in film else "paper"
+    return films
 
 
-def localized_meta(name, en, zh, attribute="name"):
-    return f'<meta {attribute}="{name}" content="{e(en, quote=True)}" data-content-en="{e(en, quote=True)}" data-content-zh="{e(zh, quote=True)}">'
+def timecode(seconds):
+    hours, rest = divmod(int(seconds), 3600)
+    minutes, seconds = divmod(rest, 60)
+    return (f"{hours}:" if hours else "") + f"{minutes:02d}:{seconds:02d}"
 
 
-def adapt_links(markup, prefix):
-    def replace(match):
-        url = match[1]
-        if url.startswith(("https:", "mailto:", "data:")):
-            return match[0]
-        if url.startswith("#"):
-            url = f"index.html{url}"
-        return f'href="{prefix}{url}"'
-    return re.sub(r'href="([^"]*)"', replace, markup)
+def tile(v, prefix="", tag="h2"):
+    kind = v["kind"]
+    href = prefix + v["slug"] + "/index.html"
+    badge = {"article": ("Video + essay", "视频与文章"), "paper": ("Paper guide", "论文解读")}
+    return f'''<article class="blog-entry" data-kind="{kind}" data-topic="{e(v["category"])}" data-key="{v["slug"]}">
+  <a href="{href}">
+    <div class="plate">
+      <img src="{prefix}../assets/{v["poster"]}" width="1280" height="721" alt="" loading="lazy">
+      <span class="runtime">{icon("play")}{timecode(v["duration"])}</span>
+    </div>
+    <div class="entry-meta">{text(v,"category")}<span>{tr(*badge[kind])}{icon("east")}</span></div>
+    {text(v, "title", tag)}
+    {text(v, "summary", "p")}
+  </a>
+</article>'''
 
 
-def render_page(body, prefix, title, description, kind, title_zh, description_zh):
-    head = re.search(r"<head>.*?</head>", home, re.S)[0]
-    head = re.sub(r"<title>.*?</title>", lambda m: i18n(f"{title} · Song Cheng", f"{title_zh} · 程嵩", "title"), head)
-    head = re.sub(r'<meta name="description"[^>]*>', lambda m: localized_meta("description", description, description_zh), head)
-    head = re.sub(r'<meta property="og:description"[^>]*>', lambda m: localized_meta("og:description", description, description_zh, "property"), head)
-    head = re.sub(r'<meta property="og:title"[^>]*>', lambda m: localized_meta("og:title", title, title_zh, "property"), head)
-    if kind == "article":
-        head = head.replace('content="website"', 'content="article"')
-    head = re.sub(r'src="([^"/]+\.js)"', lambda match: f'src="{prefix}{match[1]}"', head)
-    head = adapt_links(head, prefix)
-
-    header = re.search(r'<header class="site-header">.*?</header>', home, re.S)[0]
-    header = header.replace('href="blog/index.html"', 'href="blog/index.html" aria-current="page"')
-    header = adapt_links(header, prefix)
-    footer = re.search(r'<footer class="site-footer">.*?</footer>', home, re.S)[0]
-    return f'''<!doctype html>
-<html lang="en" data-theme="dark">
-{head}
-<body class="blog-page {kind}-page">
-{i18n("Skip to content", "跳至正文", "a", ' class="skip-link" href="#main"')}
-{header}
-<main id="main">{body}</main>
-{footer}
-</body>
-</html>
-'''
+def player(v, assets="../../assets/"):
+    src = assets + "video/" + v["file"]
+    track = ""
+    if "post" not in v:
+        kind = "subtitles" if v.get("audio_lang") == "en" else "captions"
+        track = f'<track kind="{kind}" label="中文" srclang="zh" src="{assets}captions/{v["slug"]}.zh.vtt">'
+    return f'''<video controls preload="none" playsinline width="1920" height="1080"
+  poster="{assets}{v["poster"]}" {attr("aria-label", v["title"], v["title_zh"])}>
+  <source src="{src}" type="video/mp4">{track}
+  <a href="{src}">{tr("Open video", "打开视频")}</a>
+</video>'''
 
 
-def index_entry(post, number):
+def chapters(v):
+    count = len(v["chapters"])
+    buttons = "".join(f'<button type="button" data-seek="{t}"><span>{timecode(t)}</span>{tr(en,zh)}</button>'
+                      for t, en, zh in v["chapters"])
+    return f'''<section class="chapters" aria-labelledby="chapter-title" hidden>
+  {tr(f"{count} chapters", f"共 {count} 章", "h2", ' id="chapter-title"')}<div>{buttons}</div>
+</section>'''
+
+
+def links(v):
+    actions = []
+    if "paper_url" in v:
+        actions.append(f'<a href="{e(v["paper_url"])}">{icon("paper")}{tr("Read the paper","阅读原文")}{icon("go")}</a>')
+    if "reading" in v:
+        sources = "".join(f'<li><a href="{e(url)}">{tr(en,zh)}{icon("go")}</a></li>'
+                          for url, en, zh in v["reading"])
+        actions.append(f'<details class="reading-list"><summary>{tr("References", "参考文献")}</summary><ol>{sources}</ol></details>')
+    if "credits" in v:
+        credit = "".join(f'<li>{e(credit)}</li>' for credit in v["credits"])
+        actions.append(f'<details><summary>{tr("Credits & sources (in Chinese)", "制作与来源")}</summary><ul lang="zh-CN">{credit}</ul></details>')
+    if "post" in v:
+        actions.append(tr("Made with Claude", "由 Claude 制作"))
+    return f'<div class="film-actions">{"".join(actions)}</div>'
+
+
+def paragraph(en, zh):
+    """Keep both versions of typeset paragraphs static. Allow only bare math tags."""
+    def typeset(value):
+        return re.sub(r"&lt;(/?(?:sub|sup))&gt;", r"<\1>", e(value))
+
+    if "<" not in en and "<" not in zh:
+        return tr(en, zh, "p")
+    return f'<p lang="en">{typeset(en)}</p><p lang="zh-CN">{typeset(zh)}</p>'
+
+
+def illustration(fig, zh):
+    description = attr("alt", fig["alt"], zh["alt"])
+    return f'''<figure class="essay-figure">
+  <img src="../../assets/essays/{e(fig["file"])}" width="1200" height="800" loading="lazy" {description}>
+  {tr(fig["caption"], zh["caption"], "figcaption")}
+</figure>'''
+
+
+def essay(v):
+    post = v["post"]
     zh = post["translations"]["zh"]
-    return f'''<article class="blog-entry">
-      <div><p class="entry-meta">{i18n(post['category'], zh['category'])} <span>·</span> {i18n(f"{post['readingMinutes']} min read", f"约 {zh['readingMinutes']} 分钟")}</p>
-      <h2><a href="{post['slug']}/index.html">{i18n(post['title'], zh['title'])}<span aria-hidden="true">↗</span></a></h2>
-      {i18n(post['description'], zh['description'], 'p', ' class="entry-description"')}
-      <a class="entry-link" href="{post['slug']}/index.html">{i18n('Read the article', '阅读全文')} <span aria-hidden="true">→</span></a></div>
-    </article>'''
+    navigation, sections = [], []
+    for n, (a, b) in enumerate(zip(post["sections"], zh["sections"]), 1):
+        navigation.append(f'<li><a href="#section-{n}">{tr(a["heading"],b["heading"])}</a></li>')
+        paragraphs = [paragraph(en, cn) for en, cn in zip(a["paragraphs"], b["paragraphs"])]
+        if "figure" in a:
+            paragraphs.insert(a["figure"]["after"], illustration(a["figure"], b["figure"]))
+        sections.append(f'<section id="section-{n}">{tr(a["heading"], b["heading"], "h2")}{"".join(paragraphs)}</section>')
+    sources = "".join(f'<li><a href="{e(s["url"])}">{e(s["label"])} {icon("go")}</a></li>' for s in post["sources"])
+    description = tr(post["video"]["caption"], zh["videoCaption"], "p", ' class="caption"')
+    return f'''<div class="reading">
+  <nav class="toc" {attr("aria-label", "Contents", "文章目录")}>
+    {tr("In this article","本文目录","h2")}<ol>{"".join(navigation)}</ol>
+  </nav>
+  <div class="prose">
+    {player(v)}
+    {description}{links(v)}
+    {"".join(sections)}
+    {tr("Papers & further reading", "论文与延伸阅读", "h2")}<ol>{sources}</ol>
+  </div>
+</div>'''
 
 
-def video_figure(post):
-    """Optional player at the top of an article; files live in dist/assets/video/."""
-    video = post.get("video")
-    if not video:
-        return ""
-    for name in (video["file"], video["poster"]):
-        assert (PUBLIC / "assets/video" / name).is_file(), f"Missing video asset: {name}"
-    src, poster = f'../../assets/video/{video["file"]}', f'../../assets/video/{video["poster"]}'
-    minutes, seconds, size = video["minutes"], video["seconds"], video["sizeMB"]
-    download = i18n(f"Download the video (MP4, {size} MB)", f"下载视频（MP4，{size} MB）", "a", f' href="{src}"')
-    return f'''<figure class="film article-film"><div class="film-screen"><video controls preload="metadata" playsinline poster="{poster}" width="1920" height="1080" aria-describedby="film-description"><source src="{src}" type="video/mp4">{download}</video></div><figcaption>{i18n(video["caption"], post["translations"]["zh"]["videoCaption"], "p", ' id="film-description"')}{i18n(f"{minutes} min {seconds} s, made with Claude", f"{minutes} 分 {seconds} 秒，由 Claude 制作", "span", ' class="film-meta"')}</figcaption></figure>'''
+def detail(v, films):
+    related = sorted([f for f in films if f != v],
+                     key=lambda f: (f["category"] != v["category"], f["kind"] != v["kind"]))[:3]
+    more = "".join(tile(f, "../", "h3") for f in related)
+    if "post" in v:
+        post = v["post"]
+        zh = post["translations"]["zh"]
+        meta = tr(f'Song Cheng · {post["readingMinutes"]} min read', f'程嵩 · 阅读约 {zh["readingMinutes"]} 分钟')
+        content = essay(v)
+    else:
+        meta = (tr("In English · Chinese subtitles", "英文讲解 · 可选中文字幕")
+                if v.get("audio_lang") == "en" else tr("In Mandarin", "中文讲解"))
+        menu = chapters(v)
+        content = f'<div class="screen"><div>{player(v)}{links(v)}</div>{menu}</div>'
+    body = f'''<article class="story">
+  <header class="intro">
+    <a class="back" href="../index.html">{icon("back")}{tr("All posts","全部内容")}</a>
+    <p class="kicker">{text(v,"category")} · {timecode(v["duration"])} · {meta}</p>
+    {text(v,"title","h1")}
+    {text(v,"summary","p")}
+  </header>
+  {content}
+</article>
+<section class="section related">
+  {tr("More to explore","继续探索","h2")}
+  <div class="grid">{more}</div>
+</section>'''
+    page(f'blog/{v["slug"]}/index.html', "blog", (v["title"],v["title_zh"]),
+         (v["summary"],v["summary_zh"]), body, article=True)
 
 
-blog_dir = PUBLIC / "blog"
-blog_dir.mkdir(exist_ok=True)
-entries = '\n'.join(index_entry(post, number) for number, post in enumerate(posts, 1)) or i18n('No articles yet.', '暂无文章。', 'p', ' class="blog-empty"')
-index_body = f'''<section class="blog-intro">{i18n('Ideas, explanations and research', '想法、科普与研究', 'p', ' class="eyebrow"')}<h1>{i18n('Blog', '博客')}<span class="name-period">.</span></h1><div class="blog-intro-bottom">{i18n('Notes on tensor networks, quantum computing, and the ideas that connect them.', '关于张量网络、量子计算及其相互联系的研究随笔。', 'p')}{i18n(f'{len(posts)} articles', f'{len(posts)} 篇文章', 'span', ' class="blog-count"')}</div></section>
-<section class="blog-list" aria-label="Articles" data-aria-label-en="Articles" data-aria-label-zh="文章列表">{entries}</section>
-<div class="blog-bottom">{i18n('Questions or thoughts?', '欢迎交流问题与想法。')}<a href="mailto:chengsong@bimsa.cn">chengsong@bimsa.cn ↗</a></div>'''
-(blog_dir / "index.html").write_text(render_page(index_body, "../", "Blog", "Research notes and accessible introductions to tensor networks, quantum computing, and machine learning.", "blog-index", "博客", "关于张量网络、量子计算与机器学习的研究随笔和科普介绍。"))
+def render():
+    films = library()
+    topics = sorted({(v["category"], v["category"], v["category_zh"]) for v in films})
+    search = toolbar([("", "All", "全部"), ("paper", "Papers", "论文解读"),
+                      ("article", "Essays", "图文")],
+                     ("Search…", "搜索博客…"), [("", "All topics", "全部主题")] + topics)
+    description = ("Watch paper guides in English or Mandarin, or read the bilingual essays that accompany three short films.",
+                   "论文解读配有双语章节和可选中文字幕。三部短片各附一篇中英文文章。")
+    entries = "\n".join(map(tile, films))
+    body = f'''<header class="intro">
+  <p class="kicker">{tr("Physics & mathematics", "物理与数学")}</p>
+  {tr("Blog", "博客", "h1")}
+  {tr(*description, "p")}
+</header>
+{search}
+<div class="grid library">{entries}</div>'''
+    page("blog/index.html", "blog", ("Blog", "博客"), description, body)
+    for film in films:
+        detail(film, films)
+    print(f"Rendered {len(films)} blog entries with local players.")
 
-for post in posts:
-    zh = post["translations"]["zh"]
-    assert len(post["sections"]) == len(zh["sections"]), f"Incomplete translation: {post['slug']}"
-    paired_sections = list(zip(post["sections"], zh["sections"]))
-    toc = ''.join(f'<li><a href="#section-{i}">{i18n(section["heading"], translated["heading"])}</a></li>' for i, (section, translated) in enumerate(paired_sections, 1))
-    sections = []
-    for i, (section, translated) in enumerate(paired_sections, 1):
-        assert len(section["paragraphs"]) == len(translated["paragraphs"]), f"Incomplete paragraph translation: {post['slug']}, section {i}"
-        paragraphs = ''.join(i18n(paragraph, chinese, 'p') for paragraph, chinese in zip(section["paragraphs"], translated["paragraphs"]))
-        sections.append(f'<section id="section-{i}" class="article-section">{i18n(section["heading"], translated["heading"], "h2")}{paragraphs}</section>')
-    sources = ''.join(f'<li><a href="{e(source["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(source["label"])} <span aria-hidden="true">↗</span></a></li>' for source in post["sources"])
-    related = ''.join(f'<a href="../{item["slug"]}/index.html">{i18n(item["category"], item["translations"]["zh"]["category"])}<strong>{i18n(item["title"], item["translations"]["zh"]["title"])} <span aria-hidden="true">↗</span></strong></a>' for item in posts if item != post)
-    body = f'''<article class="blog-article">
-      <header class="article-header"><a class="back-link" href="../index.html">← {i18n('All articles', '全部文章')}</a><p class="entry-meta">{i18n(post['category'], zh['category'])} <span>·</span> {i18n(f"{post['readingMinutes']} min read", f"约 {zh['readingMinutes']} 分钟")}</p>{i18n(post['title'], zh['title'], 'h1')}{i18n(post['description'], zh['description'], 'p', ' class="article-description"')}<div class="article-byline">{i18n('Song Cheng', '程嵩')}{i18n('BIMSA · Research notes', 'BIMSA · 研究随笔')}</div></header>
-      <div class="article-layout"><aside class="article-toc"><nav aria-label="In this article" data-aria-label-en="In this article" data-aria-label-zh="本文目录">{i18n('In this article', '本文目录', 'p')}<ol>{toc}</ol></nav></aside><div class="article-body">{video_figure(post)}{''.join(sections)}<section class="article-sources" aria-labelledby="sources-heading">{i18n('Papers & further reading', '论文与延伸阅读', 'h2', ' id="sources-heading"')}<ol>{sources}</ol></section></div></div>
-      <nav class="related-articles" aria-label="More articles" data-aria-label-en="More articles" data-aria-label-zh="更多文章">{i18n('Continue reading', '继续阅读', 'p', ' class="eyebrow"')}<div>{related}</div></nav>
-    </article>'''
-    destination = blog_dir / post["slug"]
-    destination.mkdir(exist_ok=True)
-    (destination / "index.html").write_text(render_page(body, "../../", post["title"], post["description"], "article", zh["title"], zh["description"]))
-print(f"Rendered blog index and {len(posts)} articles.")
+
+if __name__ == "__main__":
+    render()

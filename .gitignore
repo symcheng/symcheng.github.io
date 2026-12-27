@@ -4,3 +4,8 @@ __pycache__/
 .sites-runtime/
 preview/
 *.log
+
+# Local films and the retired lecture bundle
+dist/assets/video/*.mp4
+dist/assets/video/*.part
+dist/assets/lectures/part1-lite.zip

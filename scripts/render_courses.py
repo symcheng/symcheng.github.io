@@ -1,40 +1,61 @@
-"""Render the course list into the static page. Run after editing courses.json.
+"""Render the autumn release and the archive of earlier BIMSA courses."""
+from layout import PUBLIC, attr, e, icon, load, page, text, tr
 
-Terms use BIMSA's semester codes: 2025au is fall 2025, 2026sp is spring 2026.
-Course listings: https://www.bimsa.cn/research/course/<term>/page_1.html?keyword=song+cheng
-"""
-import html
-import json
-import re
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-RECENT_FROM = 2024
-courses = sorted(json.loads((ROOT / "content/courses.json").read_text()), key=lambda c: (c["term"][:4], c["term"][4:] == "au"), reverse=True)
+ASSETS = PUBLIC / "assets/lectures"
 
 
-def term_label(term):
-    year, season = term[:4], term[4:]
-    assert season in ("sp", "au"), f"Unknown term: {term}"
-    return (f"Spring {year}", f"{year} 春季") if season == "sp" else (f"Fall {year}", f"{year} 秋季")
+def lecture(item):
+    number = item["number"]
+    url = "../assets/lectures/" + item["file"]
+    size = (ASSETS / item["file"]).stat().st_size
+    meta = tr(f'{item["pages"]} pages', f'{item["pages"]} 页')
+    label = attr("aria-label", f"Download lecture {number}", f"下载第 {number} 讲")
+    return f'''<article class="lecture" id="lecture-{number:02d}">
+  <a class="lecture-open" href="{url}" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/{number:02d}.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no">{tr(f"Lecture {number:02d}", f"第 {number:02d} 讲", "span", ' class="kicker"')}{icon("go")}</div>
+    {text(item, "title", "h2")}
+  </a>
+  {text(item, "description", "p")}
+  <div class="file-row"><span>PDF · {meta} · {round(size / 1024)} KB</span>
+    <a href="{url}" download {label}>{icon("download")}{tr("Download", "下载")}</a>
+  </div>
+</article>'''
 
 
-def render(course):
-    e = html.escape
-    en, zh = term_label(course["term"])
-    return f'''<article class="course"><span class="course-term" data-en="{en}" data-zh="{zh}">{en}</span><h3><a href="{e(course['url'], quote=True)}" target="_blank" rel="noopener noreferrer"><span data-en="{e(course['title'], quote=True)}" data-zh="{e(course['title_zh'], quote=True)}">{e(course['title'])}</span> <span aria-hidden="true">↗</span></a></h3></article>'''
+def term_label(item):
+    year, term = item["term"][:4], item["term"][4:]
+    return tr("Autumn " + year, year + " 秋季") if term == "au" else tr("Spring " + year, year + " 春季")
 
 
-recent = [c for c in courses if int(c["term"][:4]) >= RECENT_FROM]
-earlier = [c for c in courses if int(c["term"][:4]) < RECENT_FROM]
-span = f"{earlier[-1]['term'][:4]}–{earlier[0]['term'][:4]}"
-page = ROOT / "dist/index.html"
-source = page.read_text()
-source, count = re.subn(r"<!-- COURSES START -->.*?<!-- COURSES END -->", f'''<!-- COURSES START -->
-        {chr(10).join(render(c) for c in recent)}
-        <details class="paper-group earlier-courses"><summary><span data-en="Earlier courses, {span}" data-zh="更早的课程，{span}">Earlier courses, {span}</span></summary>{chr(10).join(render(c) for c in earlier)}</details>
-        <!-- COURSES END -->''', source, flags=re.S)
-if count != 1:
-    raise ValueError("Expected one pair of course markers in dist/index.html")
-page.write_text(source)
-print(f"Rendered {len(courses)} courses.")
+def course(item):
+    return f'<li>{term_label(item)}<a href="{e(item["url"])}">{text(item,"title")}{icon("go")}</a></li>'
+
+
+def render():
+    items = load("lectures")
+    current, *archive = load("courses")
+    description = ("Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English.",
+                   "从纠缠与矩阵乘积态出发，讲到量子电路模拟和机器学习。共 12 讲，讲义为英文。")
+    cards = "\n".join(map(lecture, items))
+    classes = "\n".join(map(course, archive))
+    body = f'''<header class="intro course-intro">
+  <p class="kicker">{tr("Autumn 2026", "2026 秋季")} &nbsp; / &nbsp; BIMSA &nbsp; / &nbsp; {tr("Part 1 · Lite","第一部分 · Lite")}</p>
+  {tr("Tensor Network Algorithms", "张量网络算法", "h1")}
+  {tr(*description, "p")}
+  <div class="actions">
+    <a href="{e(current["url"])}">{tr("Course at BIMSA", "BIMSA 课程主页")}{icon("go")}</a>
+    <a href="#archive">{tr("Past courses", "往期课程")}</a>
+  </div>
+</header>
+<div class="grid lectures">{cards}</div>
+<section class="section" id="archive">
+  {tr("Past courses", "往期课程", "h2")}
+  <ol class="archive">{classes}</ol>
+</section>'''
+    page("teaching/index.html", "teaching", ("Tensor Network Algorithms · Part 1 Lite", "张量网络算法 · 第一部分 Lite"), description, body)
+    print(f"Rendered {len(items)} lectures and {len(archive)} archived courses.")
+
+
+if __name__ == "__main__":
+    render()

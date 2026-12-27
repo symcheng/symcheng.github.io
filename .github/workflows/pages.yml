@@ -22,12 +22,18 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v6
-      - name: Render bibliography
-        run: python3 scripts/render_publications.py
-      - name: Render courses
-        run: python3 scripts/render_courses.py
-      - name: Render blog
-        run: python3 scripts/render_blog.py
+      - name: Restore and verify paper videos
+        working-directory: dist/assets/video
+        run: |
+          manifest=../../../content/films.sha256
+          while read -r digest video; do
+            curl --fail --location --silent --show-error --retry 4 \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/films-2026-12-27/$video" \
+              --output "$video"
+          done < "$manifest"
+          sha256sum --strict --check "$manifest"
+      - name: Render all pages
+        run: python3 scripts/build.py
       - name: Verify public files
         run: python3 scripts/check_site.py
       - name: Configure Pages

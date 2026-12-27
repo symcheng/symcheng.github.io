@@ -1,0 +1,265 @@
+[
+  {
+    "slug": "peps_bath",
+    "edition_date": "2026-12-19",
+    "title": "Bath-induced locality in random PEPS",
+    "title_zh": "随机 PEPS 中的热浴诱导局域性",
+    "summary": "How do unmeasured physical degrees of freedom affect local observables, sampling and the sign problem in a two-dimensional random tensor network?",
+    "summary_zh": "在二维随机张量网络中，未测量的物理自由度如何影响局域观测、采样与符号问题？",
+    "category": "Quantum information",
+    "category_zh": "量子信息",
+    "duration": 2783,
+    "file": "peps_bath.mp4",
+    "paper_url": "https://arxiv.org/abs/2612.16862",
+    "chapters": [
+      [0, "Three questions about random PEPS", "随机 PEPS 的三个问题"],
+      [84, "Double-layer networks and the limits of replicas", "双层张量网络与副本方法的局限"],
+      [356, "Cavity operators and the bath mechanism", "空腔算符与热浴机制"],
+      [682, "Tractable regimes at fixed bond dimension", "固定键维数下的可解区域"],
+      [1158, "The open problem at p = D = 2", "p = D = 2 的开放问题"],
+      [1408, "The sign problem and simulation cost", "符号问题与模拟成本"],
+      [1782, "Born sampling and full projection", "玻恩采样与全投影"],
+      [2332, "Readout noise and classical simulability", "读出噪声与经典可模拟性"],
+      [2580, "Scope and open problems", "适用范围与开放问题"]
+    ],
+    "credits": [
+      "旁白　VoxCPM2（OpenBMB）",
+      "配乐　静湖回声 / Quiet Study Notes 1 / Paper Lantern Ending 1",
+      "论文　Song Cheng，Bath-induced locality in random projected entangled pair states: classical simulability, sampling, and the sign problem",
+      "相关形式化项目　Random_PEPS_Proofs v1.1（Lean 4）"
+    ]
+  },
+  {
+    "slug": "stn_width",
+    "edition_date": "2026-12-05",
+    "title": "What can stabilizer tensor networks compress?",
+    "title_zh": "稳定子张量网络的优势与极限",
+    "summary": "Start with a Bell pair and its Schmidt decomposition. How much can a Clifford transformation reduce the bond dimension of a matrix product state?",
+    "summary_zh": "从贝尔对和施密特分解出发，看克利福德变换能为矩阵乘积态节省多少键维数。",
+    "category": "Quantum information",
+    "category_zh": "量子信息",
+    "duration": 2220,
+    "file": "stn_width.mp4",
+    "paper_url": "https://arxiv.org/abs/2612.05603",
+    "chapters": [
+      [0, "Stabilizer tensor networks", "稳定子张量网络"],
+      [5, "Entanglement in a Clifford frame", "克利福德框架下的纠缠"],
+      [189, "Approximation error and nonstabilizer entanglement width", "近似误差与非稳定子纠缠宽度"],
+      [655, "Lower bounds across Clifford frames", "克利福德框架下的键维数下界"],
+      [899, "Error clusters in quantum memory", "量子存储中的误差团簇"],
+      [1173, "Ising chains in the critical Wen plaquette model", "临界温氏方格模型中的伊辛链"],
+      [1502, "Compression thresholds in random circuits", "随机电路的压缩阈值"],
+      [1808, "Explicit hypergraph states and width bounds", "超图态的显式构造与宽度下界"],
+      [2027, "Graph cutwidth and bond dimension", "图的割宽与键维数"],
+      [2210, "Paper and credits", "论文与制作"]
+    ],
+    "credits": [
+      "旁白　花（VoxCPM2，OpenBMB）",
+      "配乐　Glass Diagram 1",
+      "论文　Stabilizer tensor networks: advantages and limitations",
+      "作者　Yuguo Shao、Zhenyu Chen、Yimin Lu、Song Cheng、Zi-Wen Liu",
+      "共同第一作者　Yuguo Shao、Zhenyu Chen"
+    ]
+  },
+  {
+    "slug": "matmul_nine_fourths",
+    "edition_date": "2026-12-08",
+    "title": "Matrix multiplication and the proposed 9/4 bound",
+    "title_zh": "矩阵乘法的 9/4 上界从哪来？",
+    "summary": "Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction.",
+    "summary_zh": "用一个可以手算的八格例子，理解预印本如何通过共享输入、相位抵消和矩阵提取来论证这一上界。",
+    "category": "Math",
+    "category_zh": "数学",
+    "duration": 2684,
+    "file": "matmul_nine_fourths.mp4",
+    "paper_url": "https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "chapters": [
+      [0, "The matrix multiplication tensor", "矩阵乘法张量"],
+      [170, "From rank decompositions to algorithms", "从秩分解到乘法算法"],
+      [335, "Tensor degeneration and matrix extraction", "张量退化与矩阵乘法提取"],
+      [745, "Polynomial multiplication as convolution", "多项式乘法与卷积张量"],
+      [953, "Midpoint degeneration and the merge map", "中点退化与合并映射"],
+      [1151, "Block reduction and partial direct sums", "分块化简与半直和"],
+      [1335, "Three products in a Toeplitz band", "托普利茨带中的三个乘法块"],
+      [1474, "Sorting constraints from shared inputs", "共享输入对排序的限制"],
+      [1603, "Fourier filtering and index conservation", "傅里叶筛选与指标守恒"],
+      [1778, "Quadratic weights and shared-leg separation", "二次权重与共享腿分离"],
+      [1961, "A two-sector example with eight configurations", "双扇区算例的八种配置"],
+      [2082, "Reordering words of the same type", "同型词的同步重排"],
+      [2194, "Six permutations and catalytic reuse", "六种置换与催化剂复用"],
+      [2342, "Frequency optimization and two inequalities", "频率优化与两条不等式"],
+      [2434, "A two-step growth estimate along the diagonal", "对角线上的两步增长估计"],
+      [2579, "The proposed 9/4 upper bound", "预印本中的 9/4 上界"]
+    ],
+    "credits": [
+      "旁白　花（VoxCPM2，OpenBMB）",
+      "配乐　Glass Diagram 1",
+      "图解讲义　Yantao Wu",
+      "预印本　OpenAI",
+      "构造性阐释　Amir Shpilka（ECCC 2026/281）"
+    ]
+  },
+  {
+    "slug": "bond_gauge",
+    "edition_date": "2026-09-29",
+    "title": "Beyond bond gauge",
+    "title_zh": "键规范之外的切空间",
+    "summary": "Two tensors can change without changing the state. What other variations cancel out, and which directions of motion are missing?",
+    "summary_zh": "键上的两次变化可以相互抵消。除此之外，哪些变化也不改变状态？又有哪些演化方向根本走不到？",
+    "category": "Quantum information",
+    "category_zh": "量子信息",
+    "duration": 184,
+    "file": "bond_gauge.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2609.30066",
+    "chapters": [
+      [0, "Redundant variations", "哪些变化是多余的"],
+      [31, "Weighted graph states", "加权图态"],
+      [69, "The tangent space and its kernel", "切空间与核"],
+      [93, "Lattices and generic tensors", "晶格与一般张量"],
+      [118, "Variational dynamics", "变分动力学"],
+      [156, "Recovering missing directions", "补回缺失的方向"]
+    ],
+    "credits": [
+      "论文　Song Cheng，Beyond Bond Gauge: Exact Tensor-Network Tangent Spaces at Weighted Graph States",
+      "旁白　Kokoro（英文）"
+    ]
+  },
+  {
+    "slug": "noisy_circuits",
+    "edition_date": "2026-09-29",
+    "title": "When does noise simplify a quantum circuit?",
+    "title_zh": "噪声何时让量子电路更容易模拟？",
+    "summary": "As gates build correlations, noise erodes them. Follow the rise and fall of operator entanglement and see how it affects the cost of simulation.",
+    "summary_zh": "量子门不断建立关联，噪声却在削弱它们。沿着算符纠缠先升后降的曲线，看模拟代价如何变化。",
+    "category": "Quantum computing",
+    "category_zh": "量子计算",
+    "duration": 173,
+    "file": "noisy_circuits.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2606.00474",
+    "chapters": [
+      [0, "Circuit depth and bond dimension", "电路深度与键维数"],
+      [29, "Measuring operator entanglement", "衡量算符纠缠"],
+      [53, "Depolarizing noise", "去极化噪声"],
+      [84, "Competing time scales", "两种时间尺度的竞争"],
+      [104, "Local noise and finite memory", "局域噪声与有限记忆"],
+      [147, "Beyond one dimension", "从一维到高维"]
+    ],
+    "credits": [
+      "论文　Yuguo Shao、Zishuo Zhao、Song Cheng、Zhengwei Liu，Complexity of tensor network simulation for noisy quantum circuits",
+      "旁白　Kokoro（英文）"
+    ]
+  },
+  {
+    "slug": "pauli_paths",
+    "edition_date": "2026-09-29",
+    "title": "Tracing Pauli paths through a noisy circuit",
+    "title_zh": "沿泡利路径模拟含噪变分量子算法",
+    "summary": "Trace an observable backwards through the gates. Which paths matter enough to keep, and how well does the approximation reproduce results from IBM’s Eagle processor?",
+    "summary_zh": "沿量子门反向追踪可观测量，哪些路径值得保留？再和 IBM Eagle 处理器的实验结果对照，看看截断近似有多准。",
+    "category": "Quantum computing",
+    "category_zh": "量子计算",
+    "duration": 185,
+    "file": "pauli_paths.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2306.05804",
+    "chapters": [
+      [0, "Simulating a variational circuit", "模拟变分电路"],
+      [29, "Pauli paths", "泡利路径"],
+      [55, "Propagation in reverse", "反向传播"],
+      [76, "Truncation and error bounds", "截断与误差界"],
+      [111, "The Eagle experiment", "Eagle 处理器实验"],
+      [133, "Results at increasing depth", "不同深度下的模拟结果"],
+      [158, "Error mitigation", "误差缓解"]
+    ],
+    "credits": [
+      "论文　Yuguo Shao、Fuchuan Wei、Song Cheng、Zhengwei Liu，Simulating Noisy Variational Quantum Algorithms: A Polynomial Approach",
+      "出处　Physical Review Letters 133, 120603 (2024)",
+      "旁白　Kokoro（英文）"
+    ]
+  },
+  {
+    "slug": "mpo_lines",
+    "edition_date": "2026-10-01",
+    "title": "Lines between tensors",
+    "title_zh": "张量之间的线",
+    "summary": "Pull a line through a string net without changing the state. This film follows that symmetry from local tensors to domain walls and gapped boundaries.",
+    "summary_zh": "把一条线从弦网的张量间拉过去，量子态仍能保持不变。沿着这种对称性，走到拓扑相的畴壁和有隙边界。",
+    "category": "Physics",
+    "category_zh": "物理",
+    "duration": 1116,
+    "file": "mpo_lines.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2008.11187",
+    "chapters": [
+      [0, "A hidden symmetry", "隐含的对称性"],
+      [15, "String nets and PEPS", "弦网与 PEPS"],
+      [222, "Two fusion categories", "两个融合范畴"],
+      [384, "Bimodule categories", "双模范畴"],
+      [556, "MPO intertwiners", "MPO 交织算符"],
+      [753, "Domain walls and boundaries", "畴壁与边界"],
+      [931, "A three-dimensional origin", "三维起源"],
+      [1087, "Recap", "回顾"]
+    ],
+    "credits": [
+      "论文　Laurens Lootens、Jürgen Fuchs、Jutho Haegeman、Christoph Schweigert、Frank Verstraete，Matrix product operator symmetries and intertwiners in string-nets with domain walls",
+      "旁白　Kokoro（英文）"
+    ]
+  },
+  {
+    "slug": "quon",
+    "edition_date": "2026-10-01",
+    "title": "Counting holes in a quantum circuit",
+    "title_zh": "从曲面上的孔看量子电路模拟",
+    "summary": "Quon diagrams put Clifford circuits and matchgates on the same surface. The holes left after simplifying the diagram help determine the cost of a classical simulation.",
+    "summary_zh": "在 Quon 图中，克利福德电路与匹配门都能画到曲面上。化简之后还剩多少个孔，关系到经典模拟要花多少功夫。",
+    "category": "Quantum computing",
+    "category_zh": "量子计算",
+    "duration": 782,
+    "file": "quon.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2505.07804",
+    "chapters": [
+      [0, "Which circuits can we simulate?", "哪些电路可以经典模拟？"],
+      [102, "Reading Quon diagrams", "读懂 Quon 图"],
+      [318, "Cliffords and matchgates", "克利福德门与匹配门"],
+      [429, "Holes in a surface", "曲面上的孔"],
+      [560, "The simulation algorithm", "模拟算法"],
+      [662, "Topological networks", "拓扑网络"]
+    ],
+    "credits": [
+      "论文　Zixuan Feng、Zhengwei Liu、Fan Lu、Ningfeng Wang，Quon Classical Simulation: Unifying Cliffords, Matchgates and Entanglement",
+      "旁白　Kokoro（英文）"
+    ]
+  },
+  {
+    "slug": "alterfold",
+    "edition_date": "2026-09-30",
+    "title": "A three-manifold in two colors",
+    "title_zh": "给三维流形涂上两种颜色",
+    "summary": "A surface separates two regions of a three-manifold. Draw a diagram on their common boundary and follow its role in computing quantum invariants.",
+    "summary_zh": "用一张曲面把三维流形分成两种颜色的区域，再沿交界处的图形，看看量子不变量怎样算出来。",
+    "category": "Math",
+    "category_zh": "数学",
+    "duration": 620,
+    "file": "alterfold.mp4",
+    "audio_lang": "en",
+    "paper_url": "https://arxiv.org/abs/2307.12284",
+    "chapters": [
+      [0, "Diagrams on surfaces", "曲面上的图"],
+      [116, "Quantum invariants", "量子不变量"],
+      [184, "Building an alterfold", "构造双色流形"],
+      [311, "Tubes and the center", "管与中心"],
+      [413, "From invariants to field theory", "从不变量到场论"]
+    ],
+    "reading": [
+      ["https://arxiv.org/abs/2312.06477", "Alterfold Topological Quantum Field Theory", "Alterfold 拓扑量子场论"]
+    ],
+    "credits": [
+      "论文　Zhengwei Liu、Shuang Ming、Yilong Wang、Jinsong Wu，3-Alterfolds and Quantum Invariants 与 Alterfold Topological Quantum Field Theory",
+      "报告　Shuang Ming，BIMSA，2023 年 7 月",
+      "旁白　Kokoro（英文）"
+    ]
+  }
+]

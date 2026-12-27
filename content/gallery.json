@@ -1,0 +1,278 @@
+{
+  "landscapes": {
+    "yanqi-night": {
+      "title": "At the moonlit window",
+      "title_zh": "山窗推演",
+      "caption": "A round window frames the moonlit lake. The green nodes in the window lattice reappear on the page as a tensor network.",
+      "caption_zh": "一窗收尽湖光山色。窗棂上的几枚青绿格点，又落在了笔尖下。"
+    },
+    "yanqi-day": {
+      "title": "Morning light at the window",
+      "title_zh": "山窗晨光",
+      "caption": "Two swallows fly above the lake as the morning mist lifts. A red pencil pauses between three green dots.",
+      "caption_zh": "晨雾渐散，双燕飞过湖上青山。朱笔停在纸上的三枚青绿格点之间。"
+    }
+  },
+  "research": {
+    "simulation": {
+      "title": "A widening circle",
+      "title_zh": "一石入水",
+      "caption": "The ripples carry a local disturbance outwards. In a quantum simulation, how far do we need to follow it?",
+      "caption_zh": "一处扰动，波纹便向四周散开。模拟量子系统时，需要把它追踪到多远？"
+    },
+    "learning": {
+      "title": "Learning to branch",
+      "title_zh": "枝与叶",
+      "caption": "The same fork repeats at different scales, building a tree out of a few simple connections.",
+      "caption_zh": "同样的分叉在不同尺度上反复出现，几种简单的连接就长成了一棵树。"
+    },
+    "topology": {
+      "title": "Two ways around",
+      "title_zh": "环面上的两条路",
+      "caption": "One thread circles the central hole. The other wraps around the tube, crossing the first just once.",
+      "caption_zh": "一条红线绕中央的孔一圈，另一条环抱管身。两条路只相交一次。"
+    }
+  },
+  "papers": {
+    "bit-threads": {
+      "title": "Bit threads",
+      "title_zh": "全息比特线"
+    },
+    "bath-locality": {
+      "title": "A local ripple",
+      "title_zh": "局域涟漪"
+    },
+    "stabilizer-width": {
+      "title": "Through the loom",
+      "title_zh": "穿过织筘"
+    },
+    "faultscope": {
+      "title": "Tracing a fault",
+      "title_zh": "追溯错误"
+    },
+    "tangent-spaces": {
+      "title": "The tangent plane",
+      "title_zh": "相切之处"
+    },
+    "pauli-propagation": {
+      "title": "The weight of a path",
+      "title_zh": "路径的权重"
+    },
+    "noisy-circuits": {
+      "title": "Layers of noise",
+      "title_zh": "层层噪声"
+    },
+    "zx-codes": {
+      "title": "Joining encoders",
+      "title_zh": "拼接编码器"
+    },
+    "clifford-perturbation": {
+      "title": "A slight rotation",
+      "title_zh": "微小的转角"
+    },
+    "noisy-variational": {
+      "title": "Walking backwards",
+      "title_zh": "逆向追踪"
+    },
+    "mpdo": {
+      "title": "Two kinds of bonds",
+      "title_zh": "两种连接"
+    },
+    "peps-learning": {
+      "title": "From shirt to pixels",
+      "title_zh": "衣纹与像素"
+    },
+    "mpo-compression": {
+      "title": "A matrix on bamboo",
+      "title_zh": "竹简上的矩阵"
+    },
+    "generative-trees": {
+      "title": "A tree draws a bird",
+      "title_zh": "树中飞鸟"
+    },
+    "born-machines": {
+      "title": "Valley and crest",
+      "title_zh": "谷底与波峰"
+    },
+    "boltzmann-equivalence": {
+      "title": "Two representations",
+      "title_zh": "两种表示"
+    },
+    "entanglement": {
+      "title": "Entangled swallows",
+      "title_zh": "双燕相系"
+    },
+    "clock-duality": {
+      "title": "A lattice of clocks",
+      "title_zh": "格点上的钟"
+    }
+  },
+  "lectures": {
+    "10": {
+      "title": "Where rivers meet",
+      "title_zh": "百川汇流",
+      "caption": "Tributaries merge in pairs. A contraction order likewise decides which tensors to combine first.",
+      "caption_zh": "支流两两汇合。收缩一个张量网络，也要先决定哪两个张量先相遇。"
+    },
+    "11": {
+      "title": "An exchange of silk",
+      "title_zh": "交错的绸带",
+      "caption": "Two ribbons exchange positions. Exchanging two identical fermions changes the sign of their wavefunction.",
+      "caption_zh": "两条绸带交换了位置。两个相同的费米子互换后，波函数会变号。"
+    },
+    "12": {
+      "title": "From points to flight",
+      "title_zh": "点阵成翼",
+      "caption": "The dots of a grid gather into the wings of a bird, a study in how a model captures structure in data.",
+      "caption_zh": "规则的点阵聚成飞鸟的翅膀。模型怎样从数据里学到这样的结构？"
+    },
+    "01": {
+      "title": "Entangled in flight",
+      "title_zh": "双燕与纠缠",
+      "caption": "Silk threads join two swallows in flight. A cut between the birds separates a single picture into two parts.",
+      "caption_zh": "两只飞燕牵着几缕红丝。从中间切开，完整的一幅画便分成了两半。"
+    },
+    "02": {
+      "title": "The center of the chain",
+      "title_zh": "链的中心",
+      "caption": "One red pier stands out along the bridge, marking the movable center of a matrix product state.",
+      "caption_zh": "一座桥墩染成朱红，标出矩阵乘积态中可以移动的正交中心。"
+    },
+    "03": {
+      "title": "Sails without end",
+      "title_zh": "长帆无尽",
+      "caption": "A line of sails repeats a single shape beyond the horizon, like the unit cell of an infinite chain.",
+      "caption_zh": "一列船帆把相同的形状送向天际，像无限长链上重复的单元。"
+    },
+    "04": {
+      "title": "Inward spiral",
+      "title_zh": "向心而行",
+      "caption": "A fine red thread winds through successive rings, tracing the approach to a low-energy state.",
+      "caption_zh": "红线绕过一圈圈青绿，朝着低能态逐渐收拢。"
+    },
+    "05": {
+      "title": "Mirror flight",
+      "title_zh": "对称的羽翼",
+      "caption": "Two cranes face each other. Their mirrored wings introduce the role of symmetry in finding excited states.",
+      "caption_zh": "白鹤相向，两翼如镜中倒影。这一讲从对称性出发寻找激发态。"
+    },
+    "06": {
+      "title": "Heat and time",
+      "title_zh": "一盏热茶",
+      "caption": "The tea has a temperature. The curl of steam above it records an instant of motion.",
+      "caption_zh": "杯中茶有温度，杯上的热气则留下一瞬间的运动。"
+    },
+    "07": {
+      "title": "A tangent on the ridge",
+      "title_zh": "山脊上的切线",
+      "caption": "A figure balances on the crest. The level pole above the ridge marks the local direction of motion.",
+      "caption_zh": "行人立在山巅，手中的横杆标出山脊在此处的切向。"
+    },
+    "08": {
+      "title": "A net in two dimensions",
+      "title_zh": "一网经纬",
+      "caption": "A fishing net opens across the water. Its knots form a two-dimensional array of connected tensors.",
+      "caption_zh": "一张渔网在水面展开。交错的绳结正好排成二维张量网络。"
+    },
+    "09": {
+      "title": "Two knots, one stitch",
+      "title_zh": "一针双结",
+      "caption": "A single thread joins two red knots. An iPEPS full update uses the surrounding network to gauge truncation error as it adjusts each tensor in turn.",
+      "caption_zh": "金针下，两枚朱结一线相连。iPEPS 全更新时，借助周围的网络衡量截断误差，交替调整这两个相邻的张量。"
+    }
+  },
+  "essays": {
+    "low-rank": {
+      "title": "Beyond the cut",
+      "title_zh": "山水的另一半",
+      "caption": "Cover the right half of the picture. How much of the hidden ridge can you guess from the line of hills on the left?",
+      "caption_zh": "用手遮住画的右半边。看着左边的山势，你能猜出多少藏起来的轮廓？"
+    },
+    "toric-code": {
+      "title": "A loop without ends",
+      "title_zh": "没有端点的环",
+      "caption": "The red loop leaves no endpoints for a local check to detect. Winding around the hole can still change the encoded state.",
+      "caption_zh": "红线首尾相接，局部检查看不到端点。它绕孔一周，却可能改变编码的量子态。"
+    },
+    "d-wave": {
+      "title": "A quarter turn",
+      "title_zh": "转过九十度",
+      "caption": "Red and green mark opposite signs of the d-wave gap. A quarter turn exchanges the colors.",
+      "caption_zh": "朱红与青绿代表 d 波能隙的正负号。把画转过九十度，两种颜色就互换了位置。"
+    }
+  },
+  "films": {
+    "peps_bath": {
+      "title": "A lattice on the lake",
+      "title_zh": "湖上方阵",
+      "caption": "Ripples travel out from the red square. How far beyond it do we need to look to understand the center?",
+      "caption_zh": "涟漪从朱红的小方格向外散开。要看清中心这一格，需要知道多远处的环境？"
+    },
+    "matmul_nine_fourths": {
+      "title": "A book of squares",
+      "title_zh": "格中山水",
+      "caption": "The two grids meet along a vermilion spine. Multiplying matrices also means matching a row on one side to a column on the other.",
+      "caption_zh": "两页方格沿朱红书脊相接。矩阵相乘时，左边的一行与右边的一列也要一一对上。"
+    },
+    "stn_width": {
+      "title": "Through the pass",
+      "title_zh": "一线峡谷",
+      "caption": "Between two ridges, many red strands fit through a narrow pass. The width of that crossing matters for the cost of a simulation.",
+      "caption_zh": "两道山脊相对，数缕红线穿过狭窄的山口。模拟的代价与这道关口有多宽有关。"
+    },
+    "mpo_lines": {
+      "title": "A loop on the lattice",
+      "title_zh": "蜂巢上的环",
+      "caption": "One strand of red silk encloses several cells. What changes when the loop moves across the lattice?",
+      "caption_zh": "一根红丝围住几个六边形。把这条闭合的线移到旁边，什么会随之改变？"
+    },
+    "quon": {
+      "title": "Threading three holes",
+      "title_zh": "一线穿三孔",
+      "caption": "Look for the places where the red thread disappears behind the surface. Its route through the holes is part of the diagram.",
+      "caption_zh": "留意红线在哪里转到了曲面背后。它怎样穿过这三个孔，也是图里要读出的信息。"
+    },
+    "alterfold": {
+      "title": "Two sides of a surface",
+      "title_zh": "青与绿之间",
+      "caption": "A thin red surface separates two regions. The folds make a three-dimensional space look like a landscape.",
+      "caption_zh": "一层朱红曲面分隔出石青、石绿两片空间。曲面起伏，像一幅折起来的山水。"
+    },
+    "bond_gauge": {
+      "title": "At a tangent",
+      "title_zh": "相切",
+      "caption": "A taut thread just touches the crest of a woven net. At that point it shows a direction along the surface.",
+      "caption_zh": "绷直的红线恰好碰到竹编网面的顶端。它标出了曲面在这里的一个切向。"
+    },
+    "noisy_circuits": {
+      "title": "A fading pattern",
+      "title_zh": "渐隐的回纹",
+      "caption": "The interlocking pattern breaks into scattered squares. One red path remains visible almost to the edge.",
+      "caption_zh": "连绵的回纹逐渐散成小方格。一条朱红的线一直延伸到画面边缘。"
+    },
+    "pauli_paths": {
+      "title": "Following the branches",
+      "title_zh": "循迹而回",
+      "caption": "Start at the pale dot on the right and trace the branches back. The paths with larger weights stand out in red.",
+      "caption_zh": "从最右侧的亮点往回看，路径逐渐分叉。权重较大的几条用朱红色标了出来。"
+    },
+    "tensor-networks-meet-machine-learning": {
+      "title": "A kingfisher in the grid",
+      "title_zh": "点阵中的翠鸟",
+      "caption": "The dots on the left slowly turn into feathers. A learning model also has to discover which pixels belong together.",
+      "caption_zh": "左边的圆点渐渐长成羽毛。学习图像时，模型也要找出哪些像素彼此相关。"
+    },
+    "tensor-networks-quantum-error-correction": {
+      "title": "A path across tiles",
+      "title_zh": "穿格而过",
+      "caption": "A red path bends twice across a tiled plane. In a quantum code, the ends of an error chain can reveal where to look.",
+      "caption_zh": "一条红线在方格上转了两次弯。量子纠错时，一串错误留下的线索常在两端。"
+    },
+    "high-temperature-superconductivity": {
+      "title": "Moving in pairs",
+      "title_zh": "成对而行",
+      "caption": "Two red particles travel through a regular lattice. What holds a pair of electrons together in a superconductor?",
+      "caption_zh": "两颗红色粒子穿过规整的晶格。超导体里的电子靠什么配成一对？"
+    }
+  }
+}

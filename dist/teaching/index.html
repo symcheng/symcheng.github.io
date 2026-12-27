@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f2c">
+  <meta name="color-scheme" content="dark light">
+  <script src="../theme-init.js"></script>
+  <title data-en="Tensor Network Algorithms · Part 1 Lite · Song Cheng" data-zh="张量网络算法 · 第一部分 Lite · 程嵩">Tensor Network Algorithms · Part 1 Lite · Song Cheng</title>
+  <meta name="description" content="Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English." data-content-en="Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English." data-content-zh="从纠缠与矩阵乘积态出发，讲到量子电路模拟和机器学习。共 12 讲，讲义为英文。">
+  <meta property="og:title" content="Tensor Network Algorithms · Part 1 Lite · Song Cheng" data-content-en="Tensor Network Algorithms · Part 1 Lite · Song Cheng" data-content-zh="张量网络算法 · 第一部分 Lite · 程嵩">
+  <meta property="og:description" content="Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English." data-content-en="Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English." data-content-zh="从纠缠与矩阵乘积态出发，讲到量子电路模拟和机器学习。共 12 讲，讲义为英文。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/libre-caslon-display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../script.js"></script>
+</head>
+<body class="teaching-page">
+<a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt=""><span data-en="Song Cheng" data-zh="程嵩">Song Cheng</span></a>
+    <div class="controls">
+      <button class="language-toggle" type="button" aria-label="Switch to Chinese"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg><span>中文</span></button>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-aria-label-en="Menu" data-aria-label-zh="菜单"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <nav id="navigation" class="navigation" aria-label="Main navigation" data-aria-label-en="Main navigation" data-aria-label-zh="主导航"><a href="../index.html" data-en="Home" data-zh="首页">Home</a><a href="../index.html#research" data-en="Research Interest" data-zh="研究">Research Interest</a><a href="../publications/index.html" data-en="Publications" data-zh="论文">Publications</a><a href="../teaching/index.html" aria-current="page" data-en="Teaching" data-zh="教学">Teaching</a><a href="../blog/index.html" data-en="Blog" data-zh="博客">Blog</a><a href="../gallery/index.html" data-en="Gallery" data-zh="画廊">Gallery</a><a href="../index.html#join" data-en="Join us" data-zh="加入我们">Join us</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+<header class="intro course-intro">
+  <p class="kicker"><span data-en="Autumn 2026" data-zh="2026 秋季">Autumn 2026</span> &nbsp; / &nbsp; BIMSA &nbsp; / &nbsp; <span data-en="Part 1 · Lite" data-zh="第一部分 · Lite">Part 1 · Lite</span></p>
+  <h1 data-en="Tensor Network Algorithms" data-zh="张量网络算法">Tensor Network Algorithms</h1>
+  <p data-en="Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English." data-zh="从纠缠与矩阵乘积态出发，讲到量子电路模拟和机器学习。共 12 讲，讲义为英文。">Twelve lectures, from entanglement and matrix product states to quantum circuits and machine learning. Slides in English.</p>
+  <div class="actions">
+    <a href="https://www.bimsa.cn/research_detail/AlgofTenNetrep1.html"><span data-en="Course at BIMSA" data-zh="BIMSA 课程主页">Course at BIMSA</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="#archive"><span data-en="Past courses" data-zh="往期课程">Past courses</span></a>
+  </div>
+</header>
+<div class="grid lectures"><article class="lecture" id="lecture-01">
+  <a class="lecture-open" href="../assets/lectures/L1_lite_decomposition_entanglement.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/01.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 01" data-zh="第 01 讲">Lecture 01</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Tensors, Decompositions, and Entanglement" data-zh="张量、分解与纠缠">Tensors, Decompositions, and Entanglement</h2>
+  </a>
+  <p data-en="Use singular values and the Schmidt decomposition to see when a many-body state can be compressed." data-zh="从奇异值和施密特分解看多体态何时可以压缩。">Use singular values and the Schmidt decomposition to see when a many-body state can be compressed.</p>
+  <div class="file-row"><span>PDF · <span data-en="109 pages" data-zh="109 页">109 pages</span> · 751 KB</span>
+    <a href="../assets/lectures/L1_lite_decomposition_entanglement.pdf" download aria-label="Download lecture 1" data-aria-label-en="Download lecture 1" data-aria-label-zh="下载第 1 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-02">
+  <a class="lecture-open" href="../assets/lectures/L2_lite_mps_canonical_forms.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/02.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 02" data-zh="第 02 讲">Lecture 02</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Matrix Product States and Canonical Forms" data-zh="矩阵乘积态与正则形式">Matrix Product States and Canonical Forms</h2>
+  </a>
+  <p data-en="Build a matrix product state, move its orthogonality center, and track the error from truncating a bond." data-zh="构造矩阵乘积态，移动正交中心，估计截断一条键带来的误差。">Build a matrix product state, move its orthogonality center, and track the error from truncating a bond.</p>
+  <div class="file-row"><span>PDF · <span data-en="110 pages" data-zh="110 页">110 pages</span> · 652 KB</span>
+    <a href="../assets/lectures/L2_lite_mps_canonical_forms.pdf" download aria-label="Download lecture 2" data-aria-label-en="Download lecture 2" data-aria-label-zh="下载第 2 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-03">
+  <a class="lecture-open" href="../assets/lectures/L3_lite_infinite_mps_aklt_mpo.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/03.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 03" data-zh="第 03 讲">Lecture 03</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Infinite MPS, AKLT, and MPOs" data-zh="无限矩阵乘积态、AKLT 与矩阵乘积算符">Infinite MPS, AKLT, and MPOs</h2>
+  </a>
+  <p data-en="Read correlations from a transfer matrix, build the AKLT state from singlets, and represent operators as MPOs." data-zh="通过转移矩阵读出关联，用单态构造 AKLT 态，再把算符写成 MPO。">Read correlations from a transfer matrix, build the AKLT state from singlets, and represent operators as MPOs.</p>
+  <div class="file-row"><span>PDF · <span data-en="110 pages" data-zh="110 页">110 pages</span> · 556 KB</span>
+    <a href="../assets/lectures/L3_lite_infinite_mps_aklt_mpo.pdf" download aria-label="Download lecture 3" data-aria-label-en="Download lecture 3" data-aria-label-zh="下载第 3 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-04">
+  <a class="lecture-open" href="../assets/lectures/L4_lite_dmrg_nrg_variational.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/04.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 04" data-zh="第 04 讲">Lecture 04</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="DMRG I: From NRG to Variational MPS" data-zh="DMRG I：从数值重整化群到变分矩阵乘积态">DMRG I: From NRG to Variational MPS</h2>
+  </a>
+  <p data-en="Follow a two-site DMRG sweep and use Lanczos to find the lowest-energy state in each local environment." data-zh="沿链逐对优化相邻格点，用 Lanczos 方法求解每一步的局域基态。">Follow a two-site DMRG sweep and use Lanczos to find the lowest-energy state in each local environment.</p>
+  <div class="file-row"><span>PDF · <span data-en="114 pages" data-zh="114 页">114 pages</span> · 665 KB</span>
+    <a href="../assets/lectures/L4_lite_dmrg_nrg_variational.pdf" download aria-label="Download lecture 4" data-aria-label-en="Download lecture 4" data-aria-label-zh="下载第 4 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-05">
+  <a class="lecture-open" href="../assets/lectures/L5_lite_dmrg_excited_symmetries.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/05.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 05" data-zh="第 05 讲">Lecture 05</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="DMRG II: Excited States, Symmetries, and Extensions" data-zh="DMRG II：激发态、对称性与拓展">DMRG II: Excited States, Symmetries, and Extensions</h2>
+  </a>
+  <p data-en="Target excited states, exploit conserved charges to reduce storage, and check how the answers converge." data-zh="计算激发态，利用守恒量压缩存储，并检查结果是否收敛。">Target excited states, exploit conserved charges to reduce storage, and check how the answers converge.</p>
+  <div class="file-row"><span>PDF · <span data-en="124 pages" data-zh="124 页">124 pages</span> · 736 KB</span>
+    <a href="../assets/lectures/L5_lite_dmrg_excited_symmetries.pdf" download aria-label="Download lecture 5" data-aria-label-en="Download lecture 5" data-aria-label-zh="下载第 5 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-06">
+  <a class="lecture-open" href="../assets/lectures/L6_lite_finite_temperature_real_time.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/06.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 06" data-zh="第 06 讲">Lecture 06</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Finite Temperature and Real-Time Evolution" data-zh="有限温度与实时演化">Finite Temperature and Real-Time Evolution</h2>
+  </a>
+  <p data-en="Construct thermal states with purification or METTS, then follow real-time dynamics with TEBD and iTEBD." data-zh="用纯化或 METTS 构造热态，再用 TEBD 和 iTEBD 追踪实时演化。">Construct thermal states with purification or METTS, then follow real-time dynamics with TEBD and iTEBD.</p>
+  <div class="file-row"><span>PDF · <span data-en="123 pages" data-zh="123 页">123 pages</span> · 817 KB</span>
+    <a href="../assets/lectures/L6_lite_finite_temperature_real_time.pdf" download aria-label="Download lecture 6" data-aria-label-en="Download lecture 6" data-aria-label-zh="下载第 6 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-07">
+  <a class="lecture-open" href="../assets/lectures/L7_lite_tangent_space_cmps.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/07.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 07" data-zh="第 07 讲">Lecture 07</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Tangent-Space Methods and Continuous MPS" data-zh="切空间方法与连续矩阵乘积态">Tangent-Space Methods and Continuous MPS</h2>
+  </a>
+  <p data-en="Project dynamics onto the MPS tangent space, find uniform ground states with VUMPS, and take the continuum limit." data-zh="把演化投影到 MPS 切空间，用 VUMPS 求平移不变基态，再进入连续极限。">Project dynamics onto the MPS tangent space, find uniform ground states with VUMPS, and take the continuum limit.</p>
+  <div class="file-row"><span>PDF · <span data-en="117 pages" data-zh="117 页">117 pages</span> · 752 KB</span>
+    <a href="../assets/lectures/L7_lite_tangent_space_cmps.pdf" download aria-label="Download lecture 7" data-aria-label-en="Download lecture 7" data-aria-label-zh="下载第 7 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-08">
+  <a class="lecture-open" href="../assets/lectures/L8_lite_peps_pepo_2d_contraction.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/08.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 08" data-zh="第 08 讲">Lecture 08</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="PEPS, PEPO, and 2D Contraction" data-zh="PEPS、PEPO 与二维收缩">PEPS, PEPO, and 2D Contraction</h2>
+  </a>
+  <p data-en="Build a square-lattice tensor network and compare boundary MPS, corner transfer matrices, and coarse graining." data-zh="搭建方格张量网络，比较边界 MPS、角转移矩阵与粗粒化收缩。">Build a square-lattice tensor network and compare boundary MPS, corner transfer matrices, and coarse graining.</p>
+  <div class="file-row"><span>PDF · <span data-en="123 pages" data-zh="123 页">123 pages</span> · 814 KB</span>
+    <a href="../assets/lectures/L8_lite_peps_pepo_2d_contraction.pdf" download aria-label="Download lecture 8" data-aria-label-en="Download lecture 8" data-aria-label-zh="下载第 8 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-09">
+  <a class="lecture-open" href="../assets/lectures/L9_lite_ipeps_optimization.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/09.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 09" data-zh="第 09 讲">Lecture 09</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="iPEPS Optimization Algorithms" data-zh="无限 PEPS 优化算法">iPEPS Optimization Algorithms</h2>
+  </a>
+  <p data-en="Compare simple and full updates for iPEPS, then use automatic differentiation to minimize the energy." data-zh="比较 iPEPS 的简单更新与全更新，再用自动微分最小化能量。">Compare simple and full updates for iPEPS, then use automatic differentiation to minimize the energy.</p>
+  <div class="file-row"><span>PDF · <span data-en="116 pages" data-zh="116 页">116 pages</span> · 680 KB</span>
+    <a href="../assets/lectures/L9_lite_ipeps_optimization.pdf" download aria-label="Download lecture 9" data-aria-label-en="Download lecture 9" data-aria-label-zh="下载第 9 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-10">
+  <a class="lecture-open" href="../assets/lectures/L10_lite_contraction_circuit_simulation.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/10.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 10" data-zh="第 10 讲">Lecture 10</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Network Contraction and Circuit Simulation" data-zh="网络收缩与量子电路模拟">Network Contraction and Circuit Simulation</h2>
+  </a>
+  <p data-en="Turn a quantum circuit into a tensor network and choose a contraction tree that fits the available memory." data-zh="将量子电路写成张量网络，通过选择收缩树控制内存开销。">Turn a quantum circuit into a tensor network and choose a contraction tree that fits the available memory.</p>
+  <div class="file-row"><span>PDF · <span data-en="119 pages" data-zh="119 页">119 pages</span> · 701 KB</span>
+    <a href="../assets/lectures/L10_lite_contraction_circuit_simulation.pdf" download aria-label="Download lecture 10" data-aria-label-en="Download lecture 10" data-aria-label-zh="下载第 10 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-11">
+  <a class="lecture-open" href="../assets/lectures/L11_lite_fermionic_tn.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/11.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 11" data-zh="第 11 讲">Lecture 11</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Fermionic Tensor Networks" data-zh="费米子张量网络">Fermionic Tensor Networks</h2>
+  </a>
+  <p data-en="Trace fermionic exchange signs from Jordan–Wigner strings to swap gates in two-dimensional networks." data-zh="从 Jordan–Wigner 串到二维网络中的交换门，追踪费米子交换带来的符号。">Trace fermionic exchange signs from Jordan–Wigner strings to swap gates in two-dimensional networks.</p>
+  <div class="file-row"><span>PDF · <span data-en="121 pages" data-zh="121 页">121 pages</span> · 682 KB</span>
+    <a href="../assets/lectures/L11_lite_fermionic_tn.pdf" download aria-label="Download lecture 11" data-aria-label-en="Download lecture 11" data-aria-label-zh="下载第 11 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article>
+<article class="lecture" id="lecture-12">
+  <a class="lecture-open" href="../assets/lectures/L12_lite_machine_learning.pdf" target="_blank" rel="noopener">
+    <div class="plate"><img src="../assets/lectures/12.webp" width="960" height="541" alt="" loading="lazy"></div>
+    <div class="lecture-no"><span class="kicker" data-en="Lecture 12" data-zh="第 12 讲">Lecture 12</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+    <h2 data-en="Tensor Networks and Machine Learning" data-zh="张量网络与机器学习">Tensor Networks and Machine Learning</h2>
+  </a>
+  <p data-en="Classify handwritten digits with an MPS, sample from a Born machine, and connect tensor networks to graphical models." data-zh="用 MPS 识别手写数字，用玻恩机生成样本，理解张量网络和图模型的联系。">Classify handwritten digits with an MPS, sample from a Born machine, and connect tensor networks to graphical models.</p>
+  <div class="file-row"><span>PDF · <span data-en="111 pages" data-zh="111 页">111 pages</span> · 711 KB</span>
+    <a href="../assets/lectures/L12_lite_machine_learning.pdf" download aria-label="Download lecture 12" data-aria-label-en="Download lecture 12" data-aria-label-zh="下载第 12 讲"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><span data-en="Download" data-zh="下载">Download</span></a>
+  </div>
+</article></div>
+<section class="section" id="archive">
+  <h2 data-en="Past courses" data-zh="往期课程">Past courses</h2>
+  <ol class="archive"><li><span data-en="Spring 2026" data-zh="2026 春季">Spring 2026</span><a href="https://www.bimsa.cn/research_detail/TheofTenNetRep2.html"><span data-en="Theory of Tensor Network Representations" data-zh="张量网络表示的理论">Theory of Tensor Network Representations</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Autumn 2025" data-zh="2025 秋季">Autumn 2025</span><a href="https://www.bimsa.cn/research_detail/MPSPEPalginconmatphy.html"><span data-en="MPS &amp; PEPS algorithms in condensed matter physics" data-zh="凝聚态物理中的 MPS 与 PEPS 算法">MPS &amp; PEPS algorithms in condensed matter physics</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Spring 2025" data-zh="2025 春季">Spring 2025</span><a href="https://www.bimsa.cn/research_detail/TheofTenNetrep.html"><span data-en="Theory of Tensor Network representations" data-zh="张量网络表示的理论">Theory of Tensor Network representations</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Autumn 2024" data-zh="2024 秋季">Autumn 2024</span><a href="https://www.bimsa.cn/research_detail/AlgofTenNetrep.html"><span data-en="Algorithm of Tensor Network representations" data-zh="张量网络表示的算法">Algorithm of Tensor Network representations</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Spring 2024" data-zh="2024 春季">Spring 2024</span><a href="https://www.bimsa.cn/research_detail/ThoofTenNetrep.html"><span data-en="Theory of Tensor Network representations" data-zh="张量网络表示的理论">Theory of Tensor Network representations</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Autumn 2023" data-zh="2023 秋季">Autumn 2023</span><a href="https://www.bimsa.cn/research_detail/tennetalgII.html"><span data-en="Brief Introduction to Tensor Network algorithms" data-zh="张量网络算法简介">Brief Introduction to Tensor Network algorithms</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Spring 2023" data-zh="2023 春季">Spring 2023</span><a href="https://www.bimsa.cn/research_detail/tennetthy.html"><span data-en="Brief introduction to Tensor Network theory" data-zh="张量网络理论简介">Brief introduction to Tensor Network theory</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Autumn 2022" data-zh="2022 秋季">Autumn 2022</span><a href="https://www.bimsa.cn/research_detail/TenNetAlg.html"><span data-en="Introduction to Tensor Network Algorithms" data-zh="张量网络算法导论">Introduction to Tensor Network Algorithms</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Spring 2022" data-zh="2022 春季">Spring 2022</span><a href="https://www.bimsa.cn/research_detail/TenNetRep.html"><span data-en="Tensor network representations and beyond" data-zh="张量网络表示及其拓展">Tensor network representations and beyond</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Autumn 2021" data-zh="2021 秋季">Autumn 2021</span><a href="https://www.bimsa.cn/research_detail/SelFroTenNet.html"><span data-en="Selected Topics on Frontiers of Tensor Networks" data-zh="张量网络前沿专题">Selected Topics on Frontiers of Tensor Networks</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li><span data-en="Spring 2021" data-zh="2021 春季">Spring 2021</span><a href="https://www.bimsa.cn/research_detail/TenNetMeaLerQuaComAlg.html"><span data-en="Machine Learning and Quantum Computing Algorithms Based on Tensor Networks" data-zh="基于张量网络的机器学习与量子计算算法">Machine Learning and Quantum Computing Algorithms Based on Tensor Networks</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li></ol>
+</section>
+</main>
+<footer class="wrap site-footer">
+  <span>© 2026 <span data-en="Song Cheng" data-zh="程嵩">Song Cheng</span></span>
+  <a href="mailto:chengsong@bimsa.cn">chengsong@bimsa.cn</a>
+  <a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>

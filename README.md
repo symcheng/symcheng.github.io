@@ -1,75 +1,46 @@
 # Song Cheng · 程嵩
 
-学术个人主页，英文默认，可切换中文。Blog 目录、文章正文、视频说明、目录导航和相关文章均有中英文版本。纯静态 HTML、CSS 和 JavaScript；字体、插画与视频均在本地，不依赖第三方 CDN。
+双语学术主页。HTML 在本地预生成，页面不依赖外部字体、脚本或播放器。初次访问默认为英文和夜景插画。右上角可以切换中文和日景，浏览器会记住选择。分享时可用 `?lang=zh&theme=light` 指定打开时的语言和主题。论文题名、讲义原文和视频音轨保留原语言。
 
-右上角的月亮／太阳按钮可切换深浅色模式。首次访问默认深色，之后记住访客的选择；本地文件预览也会通过站内链接保持主题。
+## 本地浏览
 
-网站计划发布在 <https://symcheng.github.io/>，发布方式见文末。
-
-## 预览
-
-在本目录运行：
+在 `site/` 目录运行
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+python3 scripts/preview.py
 ```
 
-打开 <http://127.0.0.1:4173/>。中文预览为 <http://127.0.0.1:4173/?lang=zh>。停止服务器后需要重新运行命令。
+打开 [英文夜景首页](http://127.0.0.1:4173/)、[中文首页](http://127.0.0.1:4173/?lang=zh)、[论文](http://127.0.0.1:4173/publications/index.html?lang=zh)、[课程](http://127.0.0.1:4173/teaching/index.html?lang=zh)、[博客](http://127.0.0.1:4173/blog/index.html?lang=zh) 或 [画廊](http://127.0.0.1:4173/gallery/index.html?lang=zh)。预览服务仅绑定本机地址，支持 MP4 分段请求。端口被占用时可传 `--port 4174`。
 
-也可以直接双击 `dist/index.html` 预览。站内页面链接均显式包含 `index.html`，不依赖服务器自动打开目录首页。
+双击 `dist/index.html` 也可以浏览。部分浏览器直接打开文件时限制字幕轨或地址栏更新，完整验收建议使用本地服务。
 
-## 文件
+## 内容与生成
 
-- `dist/index.html`：首页，所有学术内容预渲染，禁用 JavaScript 也可阅读。
-- `dist/styles.css`：主题与响应式样式。
-- `dist/script.js`：中英文切换，通过 URL 保留当前语言。
-- `dist/theme-init.js`、`dist/theme.css`：首屏主题初始化、深色配色与切换按钮。
-- `dist/blog/`：独立博客目录与三篇双语文章，每篇配一部视频（张量网络机器学习、张量网络与量子纠错、高温超导）；没有文章时目录页显示“暂无文章”。
-- `dist/blog.css`：博客和阅读页样式。
-- `content/posts/`：双语文章源数据，每篇一个 JSON，按文件名排序（文件名前缀数字决定顺序）；可选的 `video` 字段在正文开头插入播放器，视频说明的中文在 `translations.zh.videoCaption`；英文字段保持在顶层，中文译文在 `translations.zh`，章节及段落逐一对应。
-- `scripts/render_blog.py`：生成博客目录、文章、目录导航和相关文章。
-- `dist/assets/`：原始插画的副本、自托管字体。网站不提供 CV 下载。
-- `dist/assets/illustrations/`：首页研究方向使用的三张蜡笔插画（神经网络、量子噪声、环面码），由 `output/imagegen/quantum-crayon-series/` 的 PNG 压缩为 800px JPEG。
-- 博客目录不配图片，新文章默认同样没有图片。
-- `dist/assets/video/`：首页“视频”一节的张量网络科普短片，以及三篇博客文章的视频，均已烧录字幕，并各附一张封面帧。它们是 `../video_promo/` 中成片的原样副本：`tensor_networks_promo.mp4`、`tnml/tnml_promo.mp4`、`qec/tn_qec_promo.mp4`、`htsc/htsc_promo.mp4`。重新渲染后需再次复制，并用 ffmpeg 重新截取封面（首页取第 5 秒，文章取第 7 秒）。
-- `content/publications.json`：论文目录，按年份排序；将已核验的正式版和预印本链接放在同一项。
-- `scripts/render_publications.py`：将论文数据更新到 HTML。
-- `content/courses.json`：课程列表，`term` 使用 BIMSA 学期代码（如 `2025au` 为 2025 秋季、`2026sp` 为 2026 春季），链接指向 BIMSA 课程详情页。
-- `scripts/render_courses.py`：将课程数据更新到 HTML；新学期只需在 JSON 中加一项后运行。
-- `scripts/check_site.py`：检查本地资源、页面锚点与论文链接。
-- `.github/workflows/pages.yml`：仅允许手动触发的 GitHub Pages 发布流程，依次重新生成论文、课程与博客并检查后发布 `dist/`。
-- `SOURCES.md`：资料出处及需要注意的版本差异。
-- `licenses/`：字体的 SIL Open Font License。
-
-网站不提供 CV 下载；父目录中的原始 CV 与原图不属于网站内容，不会发布。
-
-## 更新
-
-编辑个人简介、联系方式、经历、科研项目（Grants，资料来自父目录 CV）时，修改 `dist/index.html` 中的可见英文文本与对应 `data-en`、`data-zh` 两个属性。论文的正式标题保留原文。
-
-更新论文后运行：
+- `scripts/layout.py` 提供双语导航、元数据、搜索栏和 SVG 图标。样式在 `dist/styles.css` 与 `dist/blog.css`，交互在 `dist/script.js` 与 `dist/theme-init.js`。
+- `scripts/render_home.py` 组装首页，经历和招聘信息来自 `content/profile.html`、`content/join.html`。Highlights 按 `edition_date` 倒序选取最近三部论文解读，点击封面直接播放，点标题进入章节和原文页。教学栏展示本学期 12 讲的四行三列封面，每张直达讲义。经历与教学下方依次列出三篇双语文章。两个 More 分别进入论文解读列表和博客目录。
+- `content/publications.json` 将同一工作的期刊和 arXiv 入口放在一起，按发表、接收或首次提交日期从新到旧排列。论文页默认显示全部条目，提供题名、作者和标识符搜索。未编卷的接收稿用 `status: accepted` 标记。配套视频按原文地址自动匹配。`art` 指向 `dist/assets/publications/` 下的 WebP 缩略图，大图位于其中的 `full/` 目录，点击时加载。图说由 `art_alt` 和 `art_alt_zh` 提供。首页 Recent papers 共用前六篇的记录。
+- `content/lectures.json` 记录 Part 1 Lite 的中英文标题、简介、原始文件名和 SHA-256。首页的 12 张封面分别打开对应的 PDF，课程页提供逐讲下载，讲义保持原样。`content/courses.json` 保留本学期和 11 门往期课的 BIMSA 入口。
+- `scripts/render_gallery.py` 生成画廊，`dist/gallery.css` 和 `dist/gallery.js` 仅在这里加载。图名和中英文图说保存在 `content/gallery.json`，论文沿用书目里的配图说明。点击图片看大图，左右滑动或按方向键切换，点击图名回到出处。可以分享[课程封面](http://127.0.0.1:4173/gallery/index.html?collection=lectures)等分类链接，旧的肖像分类链接会打开全部作品。静态检查将 50 幅作品与站内用图和视频封面逐一比对，排除站标、经历头像和重复引用。
+- `content/films.json` 记录 9 部论文解读的标题、简介、原文链接和章节。`content/posts/` 保存三篇双语文章和短片资料。12 个页面都使用本站播放器，播放或点击章节时才读取视频。视频封面按文章标识保存在 `dist/assets/posters/`。文章内插画在 `dist/assets/essays/`，文中相应小节给出双语图说。
+- 三部文章短片保存在仓库中。九部论文解读的视频文件来自[同一仓库的发行附件](https://github.com/symcheng/symcheng.github.io/releases/tag/films-2026-12-27)。本地首次部署时，在仓库根目录运行以下命令，下载后校验文件内容。已具备完整视频的工作区可以跳过下载。
 
 ```sh
-python3 scripts/render_publications.py
-python3 scripts/render_courses.py
-python3 scripts/render_blog.py
+gh release download films-2026-12-27 --repo symcheng/symcheng.github.io --pattern '*.mp4' --dir dist/assets/video --skip-existing
+(cd dist/assets/video && shasum -a 256 -c ../../../content/films.sha256)
+```
+
+修改源内容后，在 `site/` 重新生成并检查
+
+```sh
+python3 scripts/build.py
 python3 scripts/check_site.py
 node --check dist/script.js
+node --check dist/gallery.js
+node --check dist/theme-init.js
 ```
 
-## 发布到 GitHub Pages
+生成和静态检查只需 Python 3.9 以上版本。浏览器检查使用 Playwright。先启动本地预览服务，再运行 `uv run --no-project --with playwright python scripts/check_browser.py`。测试默认选用本机 Microsoft Edge，也可用 `--channel firefox`、`--channel webkit` 运行相同检查。相应的 Playwright 浏览器需已安装。
 
-源码在私有仓库 `symcheng/homepage_mine` 中维护；公开网站使用独立的公开仓库 `symcheng/symcheng.github.io`，其根目录即本目录 `site/` 的内容。
+## 分发范围
 
-首次发布：
-
-1. 在 GitHub 上创建公开仓库 `symcheng.github.io`（可为空仓库）。
-2. 在私有仓库根目录运行 `./publish-site.sh`。脚本只导出 `site/` 中已提交的文件，不带私有仓库的历史，也不包含父目录的原始 CV、原图和视频工程。
-3. 在公开仓库的 Settings → Pages 中，将 Source 设为 GitHub Actions。
-4. 在公开仓库的 Actions 中手动运行 “Publish personal website”。
-
-之后更新：在私有仓库提交改动后，再运行一次 `./publish-site.sh`，然后手动运行上述工作流。
-
-工作流没有 `push` 触发器，因此推送到公开仓库不会自动上线，需要手动运行一次。站内文件使用相对路径，也兼容 `https://用户名.github.io/仓库名/` 形式。
-
-工作流依据 [GitHub Pages 官方自定义工作流文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 配置。
+在公开仓库的 Actions 中手动运行 Publish personal website。工作流下载视频，核对 `content/films.sha256`，重新生成并检查全站，最后将 `dist/` 发布到 [GitHub Pages](https://symcheng.github.io/)。

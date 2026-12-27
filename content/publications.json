@@ -1,7 +1,95 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Holographic bit threads from string-diagrammatic quantum information flow",
+    "art": "bit-threads",
+    "art_alt": "Two red threads take different routes across a hyperbolic disk between the same boundary points.",
+    "art_alt_zh": "两束朱砂色的丝线沿不同路径穿过双曲圆盘，连接相同的两个边界点。",
+    "authors": [
+      "Yi-Yu Lin",
+      "Song Cheng"
+    ],
+    "venue": "Physical Review Letters",
+    "links": [
+      [
+        "DOI: 10.1103/rjdm-yh13",
+        "https://doi.org/10.1103/rjdm-yh13"
+      ],
+      [
+        "arXiv:2608.19428",
+        "https://arxiv.org/abs/2608.19428"
+      ]
+    ],
+    "preprint_date": "2026-08-19",
+    "status": "accepted"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Bath-induced locality in random projected entangled pair states: classical simulability, sampling, and the sign problem",
+    "art": "bath-locality",
+    "art_alt": "Ripples around a red square fade into the surrounding tensor lattice.",
+    "art_alt_zh": "方形张量网络中，朱红方格周围的涟漪向远处逐渐淡去。",
+    "authors": [
+      "Song Cheng"
+    ],
+    "venue": "Preprint",
+    "links": [
+      [
+        "arXiv:2612.16862",
+        "https://arxiv.org/abs/2612.16862"
+      ]
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Stabilizer tensor networks: advantages and limitations",
+    "art": "stabilizer-width",
+    "art_alt": "A loom gathers many threads into a narrow braid. A few red strands run all the way through.",
+    "art_alt_zh": "宽阔的丝束穿过织筘收成细辫，几缕红丝仍贯穿始终。",
+    "authors": [
+      "Yuguo Shao",
+      "Zhenyu Chen",
+      "Yimin Lu",
+      "Song Cheng",
+      "Zi-Wen Liu"
+    ],
+    "venue": "Preprint",
+    "links": [
+      [
+        "arXiv:2612.05603",
+        "https://arxiv.org/abs/2612.05603"
+      ]
+    ]
+  },
+  {
+    "date": "2026-10-30",
+    "title": "FaultScope: A software package for fast error attribution in quantum error correction",
+    "art": "faultscope",
+    "art_alt": "A magnifying glass picks out a faulty junction in an error-correction circuit.",
+    "art_alt_zh": "放大镜在量子纠错电路中标出一个导致错误的节点。",
+    "authors": [
+      "Yuguo Shao",
+      "Zhenyu Chen",
+      "Ningfeng Wang",
+      "Song Cheng",
+      "Zhaohui Wei",
+      "Zi-Wen Liu",
+      "Zhengwei Liu"
+    ],
+    "venue": "Preprint",
+    "links": [
+      [
+        "arXiv:2610.41528",
+        "https://arxiv.org/abs/2610.41528"
+      ]
+    ]
+  },
+  {
     "date": "2026-09-24",
     "title": "Beyond Bond Gauge: Exact Tensor-Network Tangent Spaces at Weighted Graph States",
+    "art": "tangent-spaces",
+    "art_alt": "A red line pierces the tangent plane of a curved lattice of weighted bonds.",
+    "art_alt_zh": "朱红色的线穿过加权网格曲面上的切平面。",
     "authors": [
       "Song Cheng"
     ],
@@ -14,23 +102,11 @@
     ]
   },
   {
-    "date": "2026-08-19",
-    "title": "Holographic Bit Threads from String-Diagrammatic Quantum Information Flow",
-    "authors": [
-      "Yi-Yu Lin",
-      "Song Cheng"
-    ],
-    "venue": "Preprint",
-    "links": [
-      [
-        "arXiv:2608.19428",
-        "https://arxiv.org/abs/2608.19428"
-      ]
-    ]
-  },
-  {
     "date": "2026-07-27",
     "title": "Characterizing Pauli propagation via operator complexity",
+    "art": "pauli-propagation",
+    "art_alt": "Pauli terms spread out like a fan. Red marks the largest coefficients.",
+    "art_alt_zh": "泡利项如扇面展开，系数较大的几项以朱红突出。",
     "authors": [
       "Yuguo Shao",
       "Song Cheng",
@@ -39,14 +115,22 @@
     "venue": "Communications Physics",
     "links": [
       [
-        "Journal article",
+        "Commun. Phys. 9, 376",
         "https://doi.org/10.1038/s42005-026-02789-z"
+      ],
+      [
+        "arXiv:2510.22311",
+        "https://arxiv.org/abs/2510.22311"
       ]
-    ]
+    ],
+    "preprint_date": "2025-10-25"
   },
   {
     "date": "2026-05-30",
     "title": "Complexity of tensor network simulation for noisy quantum circuits",
+    "art": "noisy-circuits",
+    "art_alt": "Threads crossing layers of a noisy circuit grow fainter as the layers recede.",
+    "art_alt_zh": "青绿丝线穿过层叠的含噪电路，逐层淡去。",
     "authors": [
       "Yuguo Shao",
       "Zishuo Zhao",
@@ -64,6 +148,9 @@
   {
     "date": "2026-04-01",
     "title": "Efficient construction of stabilizer codes via ZX-calculus",
+    "art": "zx-codes",
+    "art_alt": "A row of wires joins two red and green ZX diagrams into one encoder.",
+    "art_alt_zh": "一排连线将两个由红绿节点组成的 ZX 图拼成一个编码器。",
     "authors": [
       "Zipeng Wu",
       "Song Cheng",
@@ -74,28 +161,21 @@
       [
         "Academia Quantum 3(2)",
         "https://doi.org/10.20935/AcadQuant8237"
-      ]
-    ]
-  },
-  {
-    "date": "2025-10-25",
-    "title": "Characterizing Pauli Propagation via Operator Complexity",
-    "authors": [
-      "Yuguo Shao",
-      "Song Cheng",
-      "Zhengwei Liu"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
-        "arXiv:2510.22311",
-        "https://arxiv.org/abs/2510.22311"
+        "arXiv:2304.08363",
+        "https://arxiv.org/abs/2304.08363"
       ]
-    ]
+    ],
+    "related_title": "A ZX-Calculus Approach for the Construction of Graph Codes",
+    "preprint_date": "2023-04-17"
   },
   {
     "date": "2024-12-12",
     "title": "Clifford Perturbation Approximation for Quantum Error Mitigation",
+    "art": "clifford-perturbation",
+    "art_alt": "The small angle between two pointers illustrates a perturbation of a Clifford rotation.",
+    "art_alt_zh": "两枚指针相差一个很小的角度，表现对 Clifford 旋转的微扰。",
     "authors": [
       "Ruiqi Zhang",
       "Yuguo Shao",
@@ -115,6 +195,9 @@
   {
     "date": "2024-09-18",
     "title": "Simulating Noisy Variational Quantum Algorithms: A Polynomial Approach",
+    "art": "noisy-variational",
+    "art_alt": "Paths branch from a single observable as it travels backwards through circuit layers.",
+    "art_alt_zh": "从右侧的可观测量出发，沿电路各层向后追踪分叉的路径。",
     "authors": [
       "Yuguo Shao",
       "Fuchuan Wei",
@@ -126,45 +209,20 @@
       [
         "Phys. Rev. Lett. 133, 120603",
         "https://doi.org/10.1103/PhysRevLett.133.120603"
-      ]
-    ]
-  },
-  {
-    "date": "2023-06-09",
-    "title": "Simulating Noisy Variational Quantum Algorithms: A Polynomial Approach",
-    "authors": [
-      "Yuguo Shao",
-      "Fuchuan Wei",
-      "Song Cheng",
-      "Zhengwei Liu"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
         "arXiv:2306.05804",
         "https://arxiv.org/abs/2306.05804"
       ]
-    ]
-  },
-  {
-    "date": "2023-04-17",
-    "title": "A ZX-Calculus Approach for the Construction of Graph Codes",
-    "authors": [
-      "Zipeng Wu",
-      "Song Cheng",
-      "Bei Zeng"
     ],
-    "venue": "Preprint",
-    "links": [
-      [
-        "arXiv:2304.08363",
-        "https://arxiv.org/abs/2304.08363"
-      ]
-    ]
+    "preprint_date": "2023-06-09"
   },
   {
     "date": "2021-04-01",
     "title": "Simulating noisy quantum circuits with matrix product density operators",
+    "art": "mpdo",
+    "art_alt": "A common thread links five blocks. Each has its own loop, distinguishing bond and inner dimensions.",
+    "art_alt_zh": "红线贯穿五个方块，每一块又各有一个环，分别表现键维度与内部维度。",
     "authors": [
       "Song Cheng",
       "Chenfeng Cao",
@@ -179,12 +237,20 @@
       [
         "Phys. Rev. Research 3, 023005",
         "https://doi.org/10.1103/PhysRevResearch.3.023005"
+      ],
+      [
+        "arXiv:2004.02388",
+        "https://arxiv.org/abs/2004.02388"
       ]
-    ]
+    ],
+    "preprint_date": "2020-04-06"
   },
   {
     "date": "2021-03-08",
     "title": "Supervised learning with projected entangled pair states",
+    "art": "peps-learning",
+    "art_alt": "A red shirt becomes a two-dimensional grid of pixels feeding a single classification output.",
+    "art_alt_zh": "一件朱红上衣逐渐化为二维像素网格，汇入右侧的分类结果。",
     "authors": [
       "Song Cheng",
       "Lei Wang",
@@ -195,28 +261,20 @@
       [
         "Phys. Rev. B 103, 125117",
         "https://doi.org/10.1103/PhysRevB.103.125117"
-      ]
-    ]
-  },
-  {
-    "date": "2020-09-12",
-    "title": "Supervised Learning with Projected Entangled Pair States",
-    "authors": [
-      "Song Cheng",
-      "Lei Wang",
-      "Pan Zhang"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
         "arXiv:2009.09932",
         "https://arxiv.org/abs/2009.09932"
       ]
-    ]
+    ],
+    "preprint_date": "2020-09-12"
   },
   {
     "date": "2020-06-08",
     "title": "Compressing deep neural networks by matrix product operators",
+    "art": "mpo-compression",
+    "art_alt": "A densely patterned bamboo scroll gives way to a short chain of tensor blocks.",
+    "art_alt_zh": "密布小格的竹简展开，化为一条紧凑的张量链。",
     "authors": [
       "Ze-Feng Gao",
       "Song Cheng",
@@ -231,32 +289,20 @@
       [
         "Phys. Rev. Research 2, 023300",
         "https://doi.org/10.1103/PhysRevResearch.2.023300"
-      ]
-    ]
-  },
-  {
-    "date": "2020-04-06",
-    "title": "Simulating Noisy Quantum Circuits with Matrix Product Density Operators",
-    "authors": [
-      "Song Cheng",
-      "Chenfeng Cao",
-      "Chao Zhang",
-      "Yongxiang Liu",
-      "Shi-Yao Hou",
-      "Pengxiang Xu",
-      "Bei Zeng"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
-        "arXiv:2004.02388",
-        "https://arxiv.org/abs/2004.02388"
+        "arXiv:1904.06194",
+        "https://arxiv.org/abs/1904.06194"
       ]
-    ]
+    ],
+    "preprint_date": "2019-04-11"
   },
   {
     "date": "2019-04-18",
     "title": "Tree tensor networks for generative modeling",
+    "art": "generative-trees",
+    "art_alt": "A branching tensor tree assembles a mosaic of a bird in flight.",
+    "art_alt_zh": "一棵逐层分叉的张量树，在下方拼出一只飞鸟的图像。",
     "authors": [
       "Song Cheng",
       "Lei Wang",
@@ -268,49 +314,20 @@
       [
         "Phys. Rev. B 99, 155131",
         "https://doi.org/10.1103/PhysRevB.99.155131"
-      ]
-    ]
-  },
-  {
-    "date": "2019-04-11",
-    "title": "Compressing deep neural networks by matrix product operators",
-    "authors": [
-      "Ze-Feng Gao",
-      "Song Cheng",
-      "Rong-Qiang He",
-      "Z. Y. Xie",
-      "Hui-Hai Zhao",
-      "Zhong-Yi Lu",
-      "Tao Xiang"
-    ],
-    "venue": "Preprint",
-    "links": [
-      [
-        "arXiv:1904.06194",
-        "https://arxiv.org/abs/1904.06194"
-      ]
-    ]
-  },
-  {
-    "date": "2019-01-08",
-    "title": "Tree Tensor Networks for Generative Modeling",
-    "authors": [
-      "Song Cheng",
-      "Lei Wang",
-      "Tao Xiang",
-      "Pan Zhang"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
         "arXiv:1901.02217",
         "https://arxiv.org/abs/1901.02217"
       ]
-    ]
+    ],
+    "preprint_date": "2019-01-08"
   },
   {
     "date": "2018-08-07",
     "title": "Information Perspective to Probabilistic Modeling: Boltzmann Machines versus Born Machines",
+    "art": "born-machines",
+    "art_alt": "Red points in an energy valley correspond to a peak in a wave amplitude.",
+    "art_alt_zh": "能量低谷中的红点，与波幅高峰上的红点一一对应。",
     "authors": [
       "Song Cheng",
       "Jing Chen",
@@ -321,12 +338,20 @@
       [
         "Entropy 20(8), 583",
         "https://doi.org/10.3390/e20080583"
+      ],
+      [
+        "arXiv:1712.04144",
+        "https://arxiv.org/abs/1712.04144"
       ]
-    ]
+    ],
+    "preprint_date": "2017-12-12"
   },
   {
     "date": "2018-02-02",
     "title": "Equivalence of restricted Boltzmann machines and tensor network states",
+    "art": "boltzmann-equivalence",
+    "art_alt": "A red braid connects a two-layer Boltzmann machine to a chain of tensors.",
+    "art_alt_zh": "一束红色编绳把双层玻尔兹曼机与一条张量链连接起来。",
     "authors": [
       "Jing Chen",
       "Song Cheng",
@@ -339,28 +364,20 @@
       [
         "Phys. Rev. B 97, 085104",
         "https://doi.org/10.1103/PhysRevB.97.085104"
-      ]
-    ]
-  },
-  {
-    "date": "2017-12-12",
-    "title": "Information Perspective to Probabilistic Modeling: Boltzmann Machines versus Born Machines",
-    "authors": [
-      "Song Cheng",
-      "Jing Chen",
-      "Lei Wang"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
-        "arXiv:1712.04144",
-        "https://arxiv.org/abs/1712.04144"
+        "arXiv:1701.04831",
+        "https://arxiv.org/abs/1701.04831"
       ]
-    ]
+    ],
+    "preprint_date": "2017-01-17"
   },
   {
     "date": "2017-07",
     "title": "Quantum entanglement: from quantum states of matter to deep learning",
+    "art": "entanglement",
+    "art_alt": "Two swallows linked by red silk carry a quantum lattice and a neural network in their wings.",
+    "art_alt_zh": "红丝牵起两只飞燕，双翼中分别绘着量子格点与神经网络。",
     "authors": [
       "Song Cheng",
       "Jing Chen",
@@ -370,35 +387,24 @@
     "links": [
       [
         "Physics 46(7), 416–423",
-        "https://wuli.iphy.ac.cn/article/doi/10.7693/wl20170702"
+        "https://www.cpsjournals.cn/article/doi/10.7693/wl20170702"
       ]
-    ]
-  },
-  {
-    "date": "2017-06-12",
-    "title": "Phase transition of the q-state clock model: duality and tensor renormalization",
-    "authors": [
-      "Jing Chen",
-      "Hai-Jun Liao",
-      "Hai-Dong Xie",
-      "Xing-Jie Han",
-      "Rui-Zhen Huang",
-      "Song Cheng",
-      "Zhong-Chao Wei",
-      "Zhi-Yuan Xie",
-      "Tao Xiang"
     ],
-    "venue": "Preprint",
-    "links": [
-      [
-        "arXiv:1706.03455",
-        "https://arxiv.org/abs/1706.03455"
-      ]
-    ]
+    "title_zh": "量子纠缠：从量子物质态到深度学习",
+    "authors_zh": [
+      "程嵩",
+      "陈靖",
+      "王磊"
+    ],
+    "venue_zh": "《物理》",
+    "citation_zh": "第 46 卷第 7 期，416–423 页"
   },
   {
     "date": "2017-05-16",
     "title": "Phase Transition of the q-State Clock Model: Duality and Tensor Renormalization",
+    "art": "clock-duality",
+    "art_alt": "Pointers on a square lattice mark discrete spin orientations, with a second lattice between them.",
+    "art_alt_zh": "方格上的指针指向离散的自旋方向，格心之间隐现对偶晶格。",
     "authors": [
       "Jing Chen",
       "Hai-Jun Liao",
@@ -415,25 +421,12 @@
       [
         "Chin. Phys. Lett. 34, 050503",
         "https://doi.org/10.1088/0256-307X/34/5/050503"
-      ]
-    ]
-  },
-  {
-    "date": "2017-01-17",
-    "title": "Equivalence of restricted Boltzmann machines and tensor network states",
-    "authors": [
-      "Jing Chen",
-      "Song Cheng",
-      "Haidong Xie",
-      "Lei Wang",
-      "Tao Xiang"
-    ],
-    "venue": "Preprint",
-    "links": [
+      ],
       [
-        "arXiv:1701.04831",
-        "https://arxiv.org/abs/1701.04831"
+        "arXiv:1706.03455",
+        "https://arxiv.org/abs/1706.03455"
       ]
-    ]
+    ],
+    "preprint_date": "2017-06-12"
   }
 ]

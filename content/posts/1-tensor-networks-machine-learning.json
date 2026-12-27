@@ -6,7 +6,6 @@
   "readingMinutes": 6,
   "video": {
     "file": "tensor-networks-machine-learning.mp4",
-    "poster": "tensor-networks-machine-learning-poster.jpg",
     "minutes": 3,
     "seconds": 16,
     "sizeMB": 13,
@@ -16,7 +15,7 @@
     {
       "heading": "Two fields, one representation problem",
       "paragraphs": [
-        "A wave function of N spins has 2^N amplitudes. A binary image with 784 pixels lives in a space of 2^784 configurations. Quantum many-body physics and machine learning both need to describe functions on spaces this large using a manageable number of parameters.",
+        "A wave function of N spins has 2<sup>N</sup> amplitudes. A binary image with 784 pixels lives in a space of 2<sup>784</sup> configurations. Quantum many-body physics and machine learning both need to describe functions on spaces this large using a manageable number of parameters.",
         "A tensor network writes one huge tensor as a contraction of many small ones. Each small tensor carries a few physical indices and a few bond indices shared with its neighbours; summing over the bonds rebuilds the whole. The bond dimension D controls how much correlation the network can carry, and so how many parameters it needs.",
         "The same object has appeared under different names. Numerical analysts call the one-dimensional chain a tensor train; physicists call it a matrix product state, or MPS. The DMRG algorithm, which optimizes an MPS by sweeping back and forth and updating a few tensors at a time, has close relatives among alternating optimization methods for tensor trains."
       ]
@@ -27,7 +26,13 @@
         "Most states in Hilbert space are highly entangled, yet ground states of gapped local Hamiltonians are not. Their entanglement across a cut grows with the size of the boundary rather than the volume: an area law. In one dimension this has been proven, and it is why an MPS with modest bond dimension describes such states accurately. Critical systems and higher dimensions need more care.",
         "Natural images are also special. Meaningful pictures occupy a tiny corner of configuration space, far from uniform noise. One way to quantify this is the mutual information between two parts of an image. For a Born machine built from an MPS, the mutual information across a cut is at most log₂ D bits, so a data set with little mutual information across every cut can, in principle, be captured with small bonds.",
         "The estimates shown in the video for binarized MNIST come out at only a few bits, far below the hundreds allowed in principle. That is encouraging, but it is not the whole story. An MPS orders pixels along a line, so neighbouring pixels in two dimensions can end up far apart in the chain. This is one motivation for tree and two-dimensional networks."
-      ]
+      ],
+      "figure": {
+        "file": "low-rank.webp",
+        "after": 2,
+        "alt": "A vertical red thread divides a landscape made of tiny blue and green squares.",
+        "caption": "Cover the right half. The ridges on the left give clues to what lies beyond the cut. Across a set of images, mutual information measures how much one half tells us about the other."
+      }
     },
     {
       "heading": "Compressing and relating neural networks",
@@ -98,7 +103,7 @@
         {
           "heading": "两个领域，同一个表示问题",
           "paragraphs": [
-            "N 个自旋的波函数有 2^N 个振幅；一张 784 像素的二值图像，则处在 2^784 种组态构成的空间中。量子多体物理和机器学习都需要用数量可控的参数，去描述定义在如此巨大空间上的函数。",
+            "N 个自旋的波函数有 2<sup>N</sup> 个振幅；一张 784 像素的二值图像，则处在 2<sup>784</sup> 种组态构成的空间中。量子多体物理和机器学习都需要用数量可控的参数，去描述定义在如此巨大空间上的函数。",
             "张量网络把一个巨大的张量写成许多小张量的缩并。每个小张量带有少量物理指标，以及少量与近邻共享的键指标；对所有键求和，就重建出整体。键维数 D 决定网络能够承载多少关联，也因此决定需要多少参数。",
             "同一个对象曾以不同的名字出现。数值分析学者把一维链称为张量链（tensor train），物理学家称之为矩阵乘积态（MPS）。DMRG 算法通过来回扫描、每次更新少数几个张量来优化 MPS，它与张量链的交替优化方法有着密切的亲缘关系。"
           ]
@@ -109,7 +114,11 @@
             "希尔伯特空间中的绝大多数态都高度纠缠，但有能隙的局域哈密顿量的基态并非如此。它们跨过一个切面的纠缠随边界大小而不是体积增长，这就是面积律。一维情形下这一点已被严格证明，这也是键维数适中的 MPS 能够精确描述这类态的原因。临界系统和更高维度则需要更加小心。",
             "自然图像同样特殊。有意义的图片只占组态空间中极小的一角，远离均匀噪声。衡量这一点的一种方式，是图像两部分之间的互信息。对于由 MPS 构成的玻恩机，跨过一个切面的互信息至多为 log₂ D 比特；因此，如果一个数据集在每个切面上的互信息都很小，原则上就可以用小的键维数来刻画。",
             "短片中给出的二值化 MNIST 估计值只有几个比特，远低于原则上允许的数百比特。这令人鼓舞，但并非全部。MPS 把像素排成一条线，二维中相邻的像素在链上可能相距很远。这正是发展树状网络和二维网络的动机之一。"
-          ]
+          ],
+          "figure": {
+            "alt": "青绿小方格织成山水，一根竖直的红线把画面分成左右两半。",
+            "caption": "遮住右半幅，看看能否从左侧山脊猜出它在红线另一边的走向。对一组图像而言，互信息衡量的正是一半图像能透露多少关于另一半的信息。"
+          }
         },
         {
           "heading": "压缩神经网络，关联神经网络",

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f2c">
+  <meta name="color-scheme" content="dark light">
+  <script src="../../theme-init.js"></script>
+  <title data-en="Matrix multiplication and the proposed 9/4 bound · Song Cheng" data-zh="矩阵乘法的 9/4 上界从哪来？ · 程嵩">Matrix multiplication and the proposed 9/4 bound · Song Cheng</title>
+  <meta name="description" content="Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction." data-content-en="Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction." data-content-zh="用一个可以手算的八格例子，理解预印本如何通过共享输入、相位抵消和矩阵提取来论证这一上界。">
+  <meta property="og:title" content="Matrix multiplication and the proposed 9/4 bound · Song Cheng" data-content-en="Matrix multiplication and the proposed 9/4 bound · Song Cheng" data-content-zh="矩阵乘法的 9/4 上界从哪来？ · 程嵩">
+  <meta property="og:description" content="Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction." data-content-en="Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction." data-content-zh="用一个可以手算的八格例子，理解预印本如何通过共享输入、相位抵消和矩阵提取来论证这一上界。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/libre-caslon-display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog.css">
+  <script defer src="../../script.js"></script>
+</head>
+<body class="blog-page">
+<a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" width="35" height="35" alt=""><span data-en="Song Cheng" data-zh="程嵩">Song Cheng</span></a>
+    <div class="controls">
+      <button class="language-toggle" type="button" aria-label="Switch to Chinese"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg><span>中文</span></button>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-aria-label-en="Menu" data-aria-label-zh="菜单"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <nav id="navigation" class="navigation" aria-label="Main navigation" data-aria-label-en="Main navigation" data-aria-label-zh="主导航"><a href="../../index.html" data-en="Home" data-zh="首页">Home</a><a href="../../index.html#research" data-en="Research Interest" data-zh="研究">Research Interest</a><a href="../../publications/index.html" data-en="Publications" data-zh="论文">Publications</a><a href="../../teaching/index.html" data-en="Teaching" data-zh="教学">Teaching</a><a href="../../blog/index.html" aria-current="page" data-en="Blog" data-zh="博客">Blog</a><a href="../../gallery/index.html" data-en="Gallery" data-zh="画廊">Gallery</a><a href="../../index.html#join" data-en="Join us" data-zh="加入我们">Join us</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+<article class="story">
+  <header class="intro">
+    <a class="back" href="../index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span data-en="All posts" data-zh="全部内容">All posts</span></a>
+    <p class="kicker"><span data-en="Math" data-zh="数学">Math</span> · 44:44 · <span data-en="In Mandarin" data-zh="中文讲解">In Mandarin</span></p>
+    <h1 data-en="Matrix multiplication and the proposed 9/4 bound" data-zh="矩阵乘法的 9/4 上界从哪来？">Matrix multiplication and the proposed 9/4 bound</h1>
+    <p data-en="Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction." data-zh="用一个可以手算的八格例子，理解预印本如何通过共享输入、相位抵消和矩阵提取来论证这一上界。">Work through an eight-cell example by hand to follow a preprint’s proposed upper bound, from shared inputs and phase cancellation to matrix extraction.</p>
+  </header>
+  <div class="screen"><div><video controls preload="none" playsinline width="1920" height="1080"
+  poster="../../assets/posters/matmul_nine_fourths.webp" aria-label="Matrix multiplication and the proposed 9/4 bound" data-aria-label-en="Matrix multiplication and the proposed 9/4 bound" data-aria-label-zh="矩阵乘法的 9/4 上界从哪来？">
+  <source src="../../assets/video/matmul_nine_fourths.mp4" type="video/mp4"><track kind="captions" label="中文" srclang="zh" src="../../assets/captions/matmul_nine_fourths.zh.vtt">
+  <a href="../../assets/video/matmul_nine_fourths.mp4"><span data-en="Open video" data-zh="打开视频">Open video</span></a>
+</video><div class="film-actions"><a href="https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026"><svg class="icon i-paper" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6"/></svg><span data-en="Read the paper" data-zh="阅读原文">Read the paper</span><svg class="icon i-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><details><summary><span data-en="Credits &amp; sources (in Chinese)" data-zh="制作与来源">Credits &amp; sources (in Chinese)</span></summary><ul lang="zh-CN"><li>旁白　花（VoxCPM2，OpenBMB）</li><li>配乐　Glass Diagram 1</li><li>图解讲义　Yantao Wu</li><li>预印本　OpenAI</li><li>构造性阐释　Amir Shpilka（ECCC 2026/281）</li></ul></details></div></div><section class="chapters" aria-labelledby="chapter-title" hidden>
+  <h2 id="chapter-title" data-en="16 chapters" data-zh="共 16 章">16 chapters</h2><div><button type="button" data-seek="0"><span>00:00</span><span data-en="The matrix multiplication tensor" data-zh="矩阵乘法张量">The matrix multiplication tensor</span></button><button type="button" data-seek="170"><span>02:50</span><span data-en="From rank decompositions to algorithms" data-zh="从秩分解到乘法算法">From rank decompositions to algorithms</span></button><button type="button" data-seek="335"><span>05:35</span><span data-en="Tensor degeneration and matrix extraction" data-zh="张量退化与矩阵乘法提取">Tensor degeneration and matrix extraction</span></button><button type="button" data-seek="745"><span>12:25</span><span data-en="Polynomial multiplication as convolution" data-zh="多项式乘法与卷积张量">Polynomial multiplication as convolution</span></button><button type="button" data-seek="953"><span>15:53</span><span data-en="Midpoint degeneration and the merge map" data-zh="中点退化与合并映射">Midpoint degeneration and the merge map</span></button><button type="button" data-seek="1151"><span>19:11</span><span data-en="Block reduction and partial direct sums" data-zh="分块化简与半直和">Block reduction and partial direct sums</span></button><button type="button" data-seek="1335"><span>22:15</span><span data-en="Three products in a Toeplitz band" data-zh="托普利茨带中的三个乘法块">Three products in a Toeplitz band</span></button><button type="button" data-seek="1474"><span>24:34</span><span data-en="Sorting constraints from shared inputs" data-zh="共享输入对排序的限制">Sorting constraints from shared inputs</span></button><button type="button" data-seek="1603"><span>26:43</span><span data-en="Fourier filtering and index conservation" data-zh="傅里叶筛选与指标守恒">Fourier filtering and index conservation</span></button><button type="button" data-seek="1778"><span>29:38</span><span data-en="Quadratic weights and shared-leg separation" data-zh="二次权重与共享腿分离">Quadratic weights and shared-leg separation</span></button><button type="button" data-seek="1961"><span>32:41</span><span data-en="A two-sector example with eight configurations" data-zh="双扇区算例的八种配置">A two-sector example with eight configurations</span></button><button type="button" data-seek="2082"><span>34:42</span><span data-en="Reordering words of the same type" data-zh="同型词的同步重排">Reordering words of the same type</span></button><button type="button" data-seek="2194"><span>36:34</span><span data-en="Six permutations and catalytic reuse" data-zh="六种置换与催化剂复用">Six permutations and catalytic reuse</span></button><button type="button" data-seek="2342"><span>39:02</span><span data-en="Frequency optimization and two inequalities" data-zh="频率优化与两条不等式">Frequency optimization and two inequalities</span></button><button type="button" data-seek="2434"><span>40:34</span><span data-en="A two-step growth estimate along the diagonal" data-zh="对角线上的两步增长估计">A two-step growth estimate along the diagonal</span></button><button type="button" data-seek="2579"><span>42:59</span><span data-en="The proposed 9/4 upper bound" data-zh="预印本中的 9/4 上界">The proposed 9/4 upper bound</span></button></div>
+</section></div>
+</article>
+<section class="section related">
+  <h2 data-en="More to explore" data-zh="继续探索">More to explore</h2>
+  <div class="grid"><article class="blog-entry" data-kind="paper" data-topic="Math" data-key="alterfold">
+  <a href="../alterfold/index.html">
+    <div class="plate">
+      <img src="../../assets/posters/alterfold.webp" width="1280" height="721" alt="" loading="lazy">
+      <span class="runtime"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>10:20</span>
+    </div>
+    <div class="entry-meta"><span data-en="Math" data-zh="数学">Math</span><span><span data-en="Paper guide" data-zh="论文解读">Paper guide</span><svg class="icon i-east" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></div>
+    <h3 data-en="A three-manifold in two colors" data-zh="给三维流形涂上两种颜色">A three-manifold in two colors</h3>
+    <p data-en="A surface separates two regions of a three-manifold. Draw a diagram on their common boundary and follow its role in computing quantum invariants." data-zh="用一张曲面把三维流形分成两种颜色的区域，再沿交界处的图形，看看量子不变量怎样算出来。">A surface separates two regions of a three-manifold. Draw a diagram on their common boundary and follow its role in computing quantum invariants.</p>
+  </a>
+</article><article class="blog-entry" data-kind="paper" data-topic="Quantum information" data-key="peps_bath">
+  <a href="../peps_bath/index.html">
+    <div class="plate">
+      <img src="../../assets/posters/peps_bath.webp" width="1280" height="721" alt="" loading="lazy">
+      <span class="runtime"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>46:23</span>
+    </div>
+    <div class="entry-meta"><span data-en="Quantum information" data-zh="量子信息">Quantum information</span><span><span data-en="Paper guide" data-zh="论文解读">Paper guide</span><svg class="icon i-east" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></div>
+    <h3 data-en="Bath-induced locality in random PEPS" data-zh="随机 PEPS 中的热浴诱导局域性">Bath-induced locality in random PEPS</h3>
+    <p data-en="How do unmeasured physical degrees of freedom affect local observables, sampling and the sign problem in a two-dimensional random tensor network?" data-zh="在二维随机张量网络中，未测量的物理自由度如何影响局域观测、采样与符号问题？">How do unmeasured physical degrees of freedom affect local observables, sampling and the sign problem in a two-dimensional random tensor network?</p>
+  </a>
+</article><article class="blog-entry" data-kind="paper" data-topic="Quantum information" data-key="stn_width">
+  <a href="../stn_width/index.html">
+    <div class="plate">
+      <img src="../../assets/posters/stn_width.webp" width="1280" height="721" alt="" loading="lazy">
+      <span class="runtime"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>37:00</span>
+    </div>
+    <div class="entry-meta"><span data-en="Quantum information" data-zh="量子信息">Quantum information</span><span><span data-en="Paper guide" data-zh="论文解读">Paper guide</span><svg class="icon i-east" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></div>
+    <h3 data-en="What can stabilizer tensor networks compress?" data-zh="稳定子张量网络的优势与极限">What can stabilizer tensor networks compress?</h3>
+    <p data-en="Start with a Bell pair and its Schmidt decomposition. How much can a Clifford transformation reduce the bond dimension of a matrix product state?" data-zh="从贝尔对和施密特分解出发，看克利福德变换能为矩阵乘积态节省多少键维数。">Start with a Bell pair and its Schmidt decomposition. How much can a Clifford transformation reduce the bond dimension of a matrix product state?</p>
+  </a>
+</article></div>
+</section>
+</main>
+<footer class="wrap site-footer">
+  <span>© 2026 <span data-en="Song Cheng" data-zh="程嵩">Song Cheng</span></span>
+  <a href="mailto:chengsong@bimsa.cn">chengsong@bimsa.cn</a>
+  <a href="#top"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "number": 1,
+    "title": "Tensors, Decompositions, and Entanglement",
+    "title_zh": "张量、分解与纠缠",
+    "description": "Use singular values and the Schmidt decomposition to see when a many-body state can be compressed.",
+    "description_zh": "从奇异值和施密特分解看多体态何时可以压缩。",
+    "file": "L1_lite_decomposition_entanglement.pdf",
+    "pages": 109,
+    "sha256": "1476e3429bec95625f0228db004cbfe7b125d47b7c99b4212f6124ae49371d9f"
+  },
+  {
+    "number": 2,
+    "title": "Matrix Product States and Canonical Forms",
+    "title_zh": "矩阵乘积态与正则形式",
+    "description": "Build a matrix product state, move its orthogonality center, and track the error from truncating a bond.",
+    "description_zh": "构造矩阵乘积态，移动正交中心，估计截断一条键带来的误差。",
+    "file": "L2_lite_mps_canonical_forms.pdf",
+    "pages": 110,
+    "sha256": "77b98c812240a4c5340f139b0af62d6db9493899bfb2a03870884e5202c2ef63"
+  },
+  {
+    "number": 3,
+    "title": "Infinite MPS, AKLT, and MPOs",
+    "title_zh": "无限矩阵乘积态、AKLT 与矩阵乘积算符",
+    "description": "Read correlations from a transfer matrix, build the AKLT state from singlets, and represent operators as MPOs.",
+    "description_zh": "通过转移矩阵读出关联，用单态构造 AKLT 态，再把算符写成 MPO。",
+    "file": "L3_lite_infinite_mps_aklt_mpo.pdf",
+    "pages": 110,
+    "sha256": "b1b5ea21a52d8d68d552d4d4b20a52c96ca84bec426428f50d8c91f0f61803b0"
+  },
+  {
+    "number": 4,
+    "title": "DMRG I: From NRG to Variational MPS",
+    "title_zh": "DMRG I：从数值重整化群到变分矩阵乘积态",
+    "description": "Follow a two-site DMRG sweep and use Lanczos to find the lowest-energy state in each local environment.",
+    "description_zh": "沿链逐对优化相邻格点，用 Lanczos 方法求解每一步的局域基态。",
+    "file": "L4_lite_dmrg_nrg_variational.pdf",
+    "pages": 114,
+    "sha256": "1c6f5db982e5b8449f4e861e6d5d450dc6e8a3027ddabcf5a058fc8278457aa3"
+  },
+  {
+    "number": 5,
+    "title": "DMRG II: Excited States, Symmetries, and Extensions",
+    "title_zh": "DMRG II：激发态、对称性与拓展",
+    "description": "Target excited states, exploit conserved charges to reduce storage, and check how the answers converge.",
+    "description_zh": "计算激发态，利用守恒量压缩存储，并检查结果是否收敛。",
+    "file": "L5_lite_dmrg_excited_symmetries.pdf",
+    "pages": 124,
+    "sha256": "fe92fc50b01cd7aaccf10cd8a7bb9b4cf13896ceecbdd6f9bf9ad8b7989f9752"
+  },
+  {
+    "number": 6,
+    "title": "Finite Temperature and Real-Time Evolution",
+    "title_zh": "有限温度与实时演化",
+    "description": "Construct thermal states with purification or METTS, then follow real-time dynamics with TEBD and iTEBD.",
+    "description_zh": "用纯化或 METTS 构造热态，再用 TEBD 和 iTEBD 追踪实时演化。",
+    "file": "L6_lite_finite_temperature_real_time.pdf",
+    "pages": 123,
+    "sha256": "a9271a48c59e6b5c5350064f1fe5bdce41fb36e5de0e83525a43f227f792a23a"
+  },
+  {
+    "number": 7,
+    "title": "Tangent-Space Methods and Continuous MPS",
+    "title_zh": "切空间方法与连续矩阵乘积态",
+    "description": "Project dynamics onto the MPS tangent space, find uniform ground states with VUMPS, and take the continuum limit.",
+    "description_zh": "把演化投影到 MPS 切空间，用 VUMPS 求平移不变基态，再进入连续极限。",
+    "file": "L7_lite_tangent_space_cmps.pdf",
+    "pages": 117,
+    "sha256": "567504ae00e08da1467767fc87b94a6b2ccd8a690020e478c5a94bfb033c26b4"
+  },
+  {
+    "number": 8,
+    "title": "PEPS, PEPO, and 2D Contraction",
+    "title_zh": "PEPS、PEPO 与二维收缩",
+    "description": "Build a square-lattice tensor network and compare boundary MPS, corner transfer matrices, and coarse graining.",
+    "description_zh": "搭建方格张量网络，比较边界 MPS、角转移矩阵与粗粒化收缩。",
+    "file": "L8_lite_peps_pepo_2d_contraction.pdf",
+    "pages": 123,
+    "sha256": "f1c21eed5a32f91044b25d7e57c041a1f21bd54abcab5fd4225c0deeba35900d"
+  },
+  {
+    "number": 9,
+    "title": "iPEPS Optimization Algorithms",
+    "title_zh": "无限 PEPS 优化算法",
+    "description": "Compare simple and full updates for iPEPS, then use automatic differentiation to minimize the energy.",
+    "description_zh": "比较 iPEPS 的简单更新与全更新，再用自动微分最小化能量。",
+    "file": "L9_lite_ipeps_optimization.pdf",
+    "pages": 116,
+    "sha256": "b0bd36e3c0e46769075153ac7db5e8e540842d6a8cb10d87d8ded579cee78589"
+  },
+  {
+    "number": 10,
+    "title": "Network Contraction and Circuit Simulation",
+    "title_zh": "网络收缩与量子电路模拟",
+    "description": "Turn a quantum circuit into a tensor network and choose a contraction tree that fits the available memory.",
+    "description_zh": "将量子电路写成张量网络，通过选择收缩树控制内存开销。",
+    "file": "L10_lite_contraction_circuit_simulation.pdf",
+    "pages": 119,
+    "sha256": "49ab41058b93b352ba5344dbafdd2aa6685dd455c7c4522beb6f4a8a669b1148"
+  },
+  {
+    "number": 11,
+    "title": "Fermionic Tensor Networks",
+    "title_zh": "费米子张量网络",
+    "description": "Trace fermionic exchange signs from Jordan–Wigner strings to swap gates in two-dimensional networks.",
+    "description_zh": "从 Jordan–Wigner 串到二维网络中的交换门，追踪费米子交换带来的符号。",
+    "file": "L11_lite_fermionic_tn.pdf",
+    "pages": 121,
+    "sha256": "2be7dfe04576a5d644ea6aa98257025af1e6340db79f1d15612527c0b3e6f2b5"
+  },
+  {
+    "number": 12,
+    "title": "Tensor Networks and Machine Learning",
+    "title_zh": "张量网络与机器学习",
+    "description": "Classify handwritten digits with an MPS, sample from a Born machine, and connect tensor networks to graphical models.",
+    "description_zh": "用 MPS 识别手写数字，用玻恩机生成样本，理解张量网络和图模型的联系。",
+    "file": "L12_lite_machine_learning.pdf",
+    "pages": 111,
+    "sha256": "17d5decaf1701d4e69cf1264e3ffb8d2e798dac09ab050a3969d9d68e117eafe"
+  }
+]

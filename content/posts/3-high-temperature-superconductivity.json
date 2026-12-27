@@ -6,7 +6,6 @@
   "readingMinutes": 7,
   "video": {
     "file": "high-temperature-superconductivity.mp4",
-    "poster": "high-temperature-superconductivity-poster.jpg",
     "minutes": 3,
     "seconds": 58,
     "sizeMB": 19,
@@ -24,7 +23,7 @@
       "heading": "The copper-oxide surprise",
       "paragraphs": [
         "In 1986, Bednorz and Müller reported superconductivity in a lanthanum–barium–copper oxide at around 35 kelvin. Within a year, Wu, Chu and coauthors found superconductivity at 93 kelvin in a Y–Ba–Cu–O compound, later identified as YBa₂Cu₃O₇, above the 77 kelvin boiling point of liquid nitrogen. Cooling suddenly became cheap, and the field exploded.",
-        "Every cuprate shares one structural motif: the copper-oxygen plane. In the undoped parent compound, each copper carries a single hole in the d_{x²−y²} orbital. Band theory then predicts a half-filled band and hence a metal. Instead, strong on-site repulsion localizes the electrons, and the parent compound is a Mott insulator with antiferromagnetic order.",
+        "Every cuprate shares one structural motif: the copper-oxygen plane. In the undoped parent compound, each copper carries a single hole in the d<sub>x²−y²</sub> orbital. Band theory then predicts a half-filled band and hence a metal. Instead, strong on-site repulsion localizes the electrons, and the parent compound is a Mott insulator with antiferromagnetic order.",
         "Removing electrons, which is called hole doping, destroys the antiferromagnet, and a superconducting dome rises in the temperature–doping phase diagram. Around it sit other puzzling regions: a pseudogap at lower doping, a strange metal above optimal doping, and a more conventional Fermi liquid on the heavily overdoped side."
       ]
     },
@@ -33,8 +32,14 @@
       "paragraphs": [
         "The pairs in the cuprates are d-wave: the superconducting gap changes sign under a ninety-degree rotation. Phase-sensitive experiments made this decisive. In tricrystal rings designed so that a sign-changing gap forces frustration, Tsuei, Kirtley and coauthors observed half a flux quantum trapped spontaneously.",
         "Angle-resolved photoemission maps the gap around the Fermi surface. It is largest near the antinodes, along the copper-oxygen bond directions, and vanishes along the diagonals, as the d-wave form requires. Above the transition temperature in underdoped samples, a pseudogap survives and leaves only disconnected Fermi arcs. Whether it reflects preformed pairs, a competing order, or both remains debated.",
-        "Near optimal doping, the resistivity is linear in temperature over a wide range, and in several materials the scattering rate approaches the so-called Planckian scale set by k_B T/ħ. Experiments also find charge and spin stripes, charge density waves and electronic nematicity. These orders appear intertwined with superconductivity rather than simply competing with it."
-      ]
+        "Near optimal doping, the resistivity is linear in temperature over a wide range, and in several materials the scattering rate approaches the so-called Planckian scale set by k<sub>B</sub> T/ħ. Experiments also find charge and spin stripes, charge density waves and electronic nematicity. These orders appear intertwined with superconductivity rather than simply competing with it."
+      ],
+      "figure": {
+        "file": "d-wave.webp",
+        "after": 2,
+        "alt": "Four lobes meet at the center. The horizontal pair is red and the vertical pair is green.",
+        "caption": "The two colors stand for opposite signs of the d-wave gap. A quarter turn swaps the signs. Along the diagonals the gap vanishes."
+      }
     },
     {
       "heading": "Models and the search for the glue",
@@ -114,7 +119,7 @@
           "heading": "铜氧化物带来的意外",
           "paragraphs": [
             "1986 年，贝德诺尔茨与缪勒报告了一种镧钡铜氧化物在约 35 开尔文的超导。不到一年，吴茂昆、朱经武等人在一种 Y–Ba–Cu–O 化合物（后来确认为 YBa₂Cu₃O₇）中发现了 93 开尔文的超导，超过了液氮 77 开尔文的沸点。制冷一下子变得便宜，这个领域随之迅速发展。",
-            "所有铜氧化物都有一个共同的结构单元：铜氧平面。在未掺杂的母体化合物中，每个铜在 d_{x²−y²} 轨道上有一个空穴。能带理论据此预言一个半满能带，也就是金属。然而强烈的在位排斥使电子局域化，母体成为具有反铁磁序的莫特绝缘体。",
+            "所有铜氧化物都有一个共同的结构单元：铜氧平面。在未掺杂的母体化合物中，每个铜在 d<sub>x²−y²</sub> 轨道上有一个空穴。能带理论据此预言一个半满能带，也就是金属。然而强烈的在位排斥使电子局域化，母体成为具有反铁磁序的莫特绝缘体。",
             "移走电子，即所谓空穴掺杂，会破坏反铁磁序，一个超导“穹顶”在温度—掺杂相图中升起。它周围还有其他令人困惑的区域：低掺杂一侧的赝能隙、最佳掺杂之上的奇异金属，以及重度过掺杂一侧较为常规的费米液体。"
           ]
         },
@@ -123,8 +128,12 @@
           "paragraphs": [
             "铜氧化物中的电子对是 d 波的：超导能隙在转动九十度后改变符号。相位敏感实验使这一结论成为定论。在专门设计的三晶环中，变号的能隙会造成阻挫；Tsuei、Kirtley 等人在其中观测到了自发捕获的半个磁通量子。",
             "角分辨光电子能谱绘出了费米面上的能隙。它在沿铜氧键方向的反节点附近最大，沿对角线方向消失，正符合 d 波形式的要求。在欠掺杂样品的转变温度之上，赝能隙依然存在，只留下彼此不相连的费米弧。它反映的是预先形成的电子对、一种竞争序，还是两者兼有，至今仍有争论。",
-            "在最佳掺杂附近，电阻率在很宽的温度范围内随温度线性变化；在若干材料中，散射率接近由 k_B T/ħ 给出的所谓普朗克尺度。实验还发现了电荷与自旋条纹、电荷密度波以及电子向列序。这些序与超导交织在一起，而不只是简单地相互竞争。"
-          ]
+            "在最佳掺杂附近，电阻率在很宽的温度范围内随温度线性变化；在若干材料中，散射率接近由 k<sub>B</sub> T/ħ 给出的所谓普朗克尺度。实验还发现了电荷与自旋条纹、电荷密度波以及电子向列序。这些序与超导交织在一起，而不只是简单地相互竞争。"
+          ],
+          "figure": {
+            "alt": "四瓣在中心相接，左右两瓣朱红，上下两瓣青绿。",
+            "caption": "两种颜色表示 d 波能隙的正负。旋转九十度，能隙变号。在对角线方向，能隙降为零。"
+          }
         },
         {
           "heading": "模型，以及寻找“胶水”",

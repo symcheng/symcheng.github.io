@@ -6,7 +6,6 @@
   "readingMinutes": 6,
   "video": {
     "file": "tensor-networks-error-correction.mp4",
-    "poster": "tensor-networks-error-correction-poster.jpg",
     "minutes": 3,
     "seconds": 38,
     "sizeMB": 14,
@@ -18,7 +17,7 @@
       "paragraphs": [
         "Qubits suffer bit flips and phase flips, and the no-cloning theorem forbids the simplest classical remedy: keeping backup copies. Quantum error correction instead spreads one logical qubit over many physical ones, so that local noise cannot reach the encoded information.",
         "Stabilizer codes do this with a set of commuting Pauli parity checks. The code space is the joint +1 eigenspace of the checks. Measuring them yields an error syndrome, a pattern of violated checks that reveals information about the error without revealing, or disturbing, the encoded state.",
-        "The Knill–Laflamme condition states when recovery is possible. Projected onto the code space, the product E_a†E_b of any two correctable errors must act as a constant multiple of the identity. The environment then learns nothing about the logical state, and a recovery map exists."
+        "The Knill–Laflamme condition states when recovery is possible. Projected onto the code space, the product E<sub>a</sub><sup>†</sup>E<sub>b</sub> of any two correctable errors must act as a constant multiple of the identity. The environment then learns nothing about the logical state, and a recovery map exists."
       ]
     },
     {
@@ -34,7 +33,13 @@
       "paragraphs": [
         "Kitaev's toric code places qubits on the edges of a square lattice on a torus, with star and plaquette checks. Its ground states can be written as a PEPS with bond dimension two, a compact example of topological order in tensor-network form.",
         "Errors create pairs of anyons at the ends of error strings. The syndrome shows where those endpoints are, not which string produced them. Two strings with the same endpoints differ by stabilizers when together they enclose a region; if the difference wraps around the torus, it acts as a logical operator. A decoder must therefore guess the class of the error, not the error itself."
-      ]
+      ],
+      "figure": {
+        "file": "toric-code.webp",
+        "after": 2,
+        "alt": "A closed red path runs along the square lattice on a torus, winding once around its hole.",
+        "caption": "The red loop has no endpoints, so it leaves no local syndrome. It winds around the hole, however, and can change the encoded quantum state."
+      }
     },
     {
       "heading": "Decoding as a partition function",
@@ -104,7 +109,7 @@
           "paragraphs": [
             "量子比特会发生比特翻转和相位翻转，而不可克隆定理禁止了最简单的经典补救办法：保留备份。量子纠错转而把一个逻辑量子比特分散到许多物理量子比特上，使局域噪声无法触及被编码的信息。",
             "稳定子码借助一组相互对易的 Pauli 奇偶校验来实现这一点。码空间是这些校验算符共同的 +1 本征空间。测量它们会得到错误症状，即一组被违反的校验；它揭示了错误的信息，却不会揭示或扰动被编码的态。",
-            "Knill–Laflamme 条件说明了何时能够恢复。投影到码空间上之后，任意两个可纠正错误的乘积 E_a†E_b 都必须作用为恒等算符的常数倍。这样环境就得不到任何关于逻辑态的信息，恢复映射也随之存在。"
+            "Knill–Laflamme 条件说明了何时能够恢复。投影到码空间上之后，任意两个可纠正错误的乘积 E<sub>a</sub><sup>†</sup>E<sub>b</sub> 都必须作用为恒等算符的常数倍。这样环境就得不到任何关于逻辑态的信息，恢复映射也随之存在。"
           ]
         },
         {
@@ -120,7 +125,11 @@
           "paragraphs": [
             "Kitaev 的环面码把量子比特放在环面上正方晶格的边上，配以星形和方格校验。它的基态可以写成键维数为二的 PEPS，是拓扑序以张量网络形式出现的一个简洁例子。",
             "错误会在错误弦的两端产生成对的任意子。症状显示端点的位置，却不告诉我们是哪条弦造成的。两条端点相同的弦，如果合起来围住一块区域，它们就只相差稳定子；如果差别绕环面一圈，它就作用为一个逻辑算符。因此译码器必须猜测的是错误所属的类，而不是错误本身。"
-          ]
+          ],
+          "figure": {
+            "alt": "方格覆盖环面，一条红色闭合路径沿网格绕中心孔一周。",
+            "caption": "红色回路没有端点，局域校验看不出异常。但它绕着环面的孔走了一圈，可能改变编码的量子态。"
+          }
         },
         {
           "heading": "译码即配分函数",

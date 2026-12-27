@@ -1,0 +1,6 @@
+# The public repository is exported using git archive HEAD:site.
+/QA.md export-ignore
+/SOURCES.md export-ignore
+/dist/assets/song-cheng.jpeg export-ignore
+/dist/assets/illustrations export-ignore
+/dist/assets/career/full export-ignore
