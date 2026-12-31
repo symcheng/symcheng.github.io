@@ -52,9 +52,12 @@ def check_career(page, lang, width):
         return [row.id, lines[0].textContent.slice(0,4), img.getAttribute('src'), img.alt,
                 box.width, overflow, aligned, stacked, offset];
     })""")
-    assert len(portraits) == 5
-    for anchor, year, source, label, size, overflow, aligned, stacked, offset in portraits:
-        assert anchor == f"career-{year}" and source == f"assets/career/{year}.webp"
+    expected = [("2010", 6), ("2014", 5), ("2019", 7), ("2020", 2), ("2025", 1)]
+    assert len(portraits) == len(expected)
+    for row, (year, number) in zip(portraits, expected):
+        anchor, date, source, label, size, overflow, aligned, stacked, offset = row
+        assert anchor == f"career-{year}" and date == year
+        assert source == f"assets/career/{number}.webp", (year, source)
         assert label and ("程嵩" in label if lang == "zh-CN" else "Song Cheng" in label)
         assert 40 <= size <= 64 and not overflow, (lang, width, year, size, overflow)
         assert aligned and stacked and abs(offset) <= 1, (lang, width, year, aligned, stacked, offset)
